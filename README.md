@@ -1,5 +1,7 @@
 # Hazard
 
+<img src="assets/hazard-icon.png" alt="Ícone do Hazard" width="96">
+
 Plataforma de apoio à análise de relatos de segurança operacional. O primeiro recorte é a aviação. A proposta é classificar relatos, extrair fatores com evidência textual, recuperar casos semelhantes e encaminhar resultados inconclusivos para revisão humana.
 
 O projeto está na fase de documentação e estruturação do monorepo.
@@ -15,7 +17,7 @@ O produto foi proposto como demonstração de pesquisa e apoio analítico. O uso
 
 ## Commits
 
-Na raiz do projeto, execute `npm ci` com Node.js 22.12 ou superior para instalar as ferramentas e ativar o hook do Git.
+Na raiz do projeto, execute `npm ci --prefix tools/commitlint` com Node.js 22.12 ou superior para instalar as ferramentas e ativar o hook do Git.
 
 Use o formato `tipo(escopo): assunto`, como `feat(item): subject`. O hook valida a mensagem antes de criar o commit.
 

@@ -1,1 +1,1 @@
-commitlint --edit "$1"
+tools/commitlint/node_modules/.bin/commitlint --config tools/commitlint/commitlint.config.mjs --edit "$1"
