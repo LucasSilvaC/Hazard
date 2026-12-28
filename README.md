@@ -4,7 +4,7 @@
 
 Plataforma de apoio à análise de relatos de segurança operacional. O primeiro recorte é a aviação. A proposta é classificar relatos, extrair fatores com evidência textual, recuperar casos semelhantes e encaminhar resultados inconclusivos para revisão humana.
 
-O projeto está na fase de documentação e estruturação do monorepo.
+O projeto tem o monorepo estruturado, um pipeline Python de preparação e avaliação dos dados ASRS e um [worker local de pesquisa](apps/ai-worker/README.md) com contratos, LangGraph e recuperação por embeddings. Web e API permanecem como módulos planejados. O estado de validação do motor está no [roadmap](docs/roadmap.md).
 
 | Módulo planejado | O que o analista poderá fazer |
 | --- | --- |
@@ -28,6 +28,16 @@ Use o formato `tipo(escopo): assunto`, como `feat(item): subject`. O hook valida
 - [Arquitetura e organização do monorepo](docs/architecture/README.md)
 - [Registros de decisão arquitetural](docs/adr/README.md)
 - [Roadmap e critérios de entrega](docs/roadmap.md)
+- [Conjunto de dados ASRS](docs/dataset/README.md)
+- [Protocolo da fase 1](docs/phase-1/plan.md)
+- [Partições e taxonomia do baseline](docs/dataset/particoes.md)
+- [Primeiro benchmark de classificação](docs/dataset/benchmark.md)
+- [Instalação e execução do motor](apps/ai-worker/README.md)
+- [Contratos de análise v1](contracts/schemas/README.md)
+- [Protocolo da fase 2](docs/phase-2/plan.md)
+- [Benchmark real do motor e limitações](docs/phase-2/benchmark.md)
+- [Revisão independente da fase 2](docs/phase-2/review.md)
+- [Avaliações e FinOps locais da fase 3](docs/phase-3/README.md)
 
 ## Estrutura do monorepo
 
@@ -38,4 +48,20 @@ Use o formato `tipo(escopo): assunto`, como `feat(item): subject`. O hook valida
 | [evaluation/](evaluation/) | Manifestos de dados em `datasets/`, avaliadores em `evaluators/` e benchmarks em `experiments/` |
 | [infra/](infra/) | Ambiente local em `docker/` e migrações em `database/` |
 | [assets/](assets/) | Logotipo e ícone em SVG e PNG para uso compartilhado |
-| [docs/](docs/) | Arquitetura, decisões e roadmap |
+| [docs/](docs/) | Arquitetura, decisões, roadmap e documentação dos dados |
+
+
+## Fechamento de pesquisa da fase 2 — funcional v3
+
+Fase 2 encerrada para pesquisa, com revisão independente favorável com ressalvas.
+418/418:18 publicações (4,31%),400 revisões,zero falhas técnicas.
+Macro F1 0,017194 e accuracy 7/418, inferiores ao baseline (macro F1 0,309070).
+Há demonstração funcional limitada; baixa cobertura, abstenções excessivas e
+erros de seleção de fatores permanecem documentados. Sem aprovação operacional.
+
+Preservados fase 1,baseline,ensaios anteriores e417 relatos do teste reservado.
+Cinco ADRs Proposed; escolha do Qwen3 4B experimental,fixada no protocolo.
+Validação final:229 testes na pasta worker e33 da fase1,Ruff,compileall,pip check
+e links passaram. Registro detalhado em docs/phase-2/execution.md.
+
+[Benchmark completo](docs/phase-2/benchmark-functional-v3.md) · [Protocolo](docs/phase-2/experiment-functional-v3.md) · [Exemplos predefinidos](docs/phase-2/examples-functional-v3.md) · [Revisão independente](docs/phase-2/review-functional-v3-final.md).

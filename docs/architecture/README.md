@@ -41,4 +41,26 @@ A API cria o job. O worker reserva o job e atualiza o estado de execução e o r
 
 Docker Compose é a referência para desenvolvimento local. GitHub Actions entra na automação de integração e avaliações. Azure Container Apps é uma opção para estudo na fase de deploy. Kubernetes, mensageria dedicada, banco vetorial separado, Terraform e MLflow ficam para reconsideração quando houver uma necessidade demonstrada.
 
-Os contratos executáveis, as migrações e a configuração de implantação serão definidos nas fases do [roadmap](../roadmap.md). As escolhas desta página são rastreáveis pelo [índice de ADRs](../adr/README.md).
+Os contratos locais da fase 2 estão descritos abaixo. Contratos de jobs/REST, migrações e configuração de implantação seguem as próximas fases do [roadmap](../roadmap.md). As escolhas propostas desta página são rastreáveis pelo [índice de ADRs](../adr/README.md).
+
+## Adaptador local da fase 2
+
+O [worker de pesquisa](../../apps/ai-worker/README.md) implementa o grafo e os [contratos v1](../../contracts/schemas/README.md), com cliente de inferência separado da orquestração. A validação local usa Ollama diretamente por HTTP loopback e um índice exato de vetores NumPy persistido em JSON/NPY. Esse caminho permite executar inferência e embeddings reais sem cobrança de API e sem introduzir banco ou migrações antes da fase correspondente.
+
+O índice do benchmark contém somente desenvolvimento; calibração e teste não entram no conteúdo recuperado. Hashes/modelo/configuração vinculam o índice aos dados verificados. Esse adaptador não implementa fila, reserva de jobs, retomada distribuída, LiteLLM, Langfuse ou PostgreSQL/pgvector, que seguem como propostas. As avaliações e limitações estão em [docs/phase-2/](../phase-2/plan.md); nenhum ADR foi aceito por essa implementação.
+
+
+## Fechamento de pesquisa da fase 2 — funcional v3
+
+Fase 2 encerrada para pesquisa, com revisão independente favorável com ressalvas.
+418/418:18 publicações (4,31%),400 revisões,zero falhas técnicas.
+Macro F1 0,017194 e accuracy 7/418, inferiores ao baseline (macro F1 0,309070).
+Há demonstração funcional limitada; baixa cobertura, abstenções excessivas e
+erros de seleção de fatores permanecem documentados. Sem aprovação operacional.
+
+Preservados fase 1,baseline,ensaios anteriores e417 relatos do teste reservado.
+Cinco ADRs Proposed; escolha do Qwen3 4B experimental,fixada no protocolo.
+Validação final:229 testes na pasta worker e33 da fase1,Ruff,compileall,pip check
+e links passaram. Registro detalhado em docs/phase-2/execution.md.
+
+[Benchmark completo](../phase-2/benchmark-functional-v3.md) · [Protocolo](../phase-2/experiment-functional-v3.md) · [Exemplos predefinidos](../phase-2/examples-functional-v3.md) · [Revisão independente](../phase-2/review-functional-v3-final.md).

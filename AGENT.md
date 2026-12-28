@@ -28,7 +28,8 @@ O resultado do motor é separado da decisão de revisão. A interface deve mostr
 - `apps/web/` abriga a interface Angular. `apps/api/` concentra as regras de negócio e o ciclo de vida dos jobs em Go. `apps/ai-worker/` reúne a inferência em Python e LangGraph.
 - `contracts/` reúne os contratos REST e dos jobs. `evaluation/` reúne os conjuntos de referência, avaliadores e experimentos. `infra/` concentra o ambiente local e as migrações.
 - `assets/` guarda o logotipo e o ícone em SVG e PNG para uso compartilhado.
-- O monorepo tem documentação e diretórios iniciais. Os comandos de instalação, execução e testes serão definidos pelos manifestos das aplicações conforme forem implementadas.
+- O monorepo tem documentação, preparação ASRS e avaliação Python em `evaluation/`. O [protocolo da fase 1](docs/phase-1/plan.md) define o primeiro baseline de problema principal no recorte de manutenção. Esse alvo experimental não substitui a definição de categoria do produto.
+- As aplicações têm diretórios iniciais; seus comandos serão definidos conforme forem implementadas. Preparação e testes de dados estão documentados em [docs/dataset/](docs/dataset/README.md).
 
 ## Como trabalhar no projeto
 
