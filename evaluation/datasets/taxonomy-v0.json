@@ -1,0 +1,24 @@
+{
+  "name": "asrs-maintenance-primary-problem-v0",
+  "target": "primary_problem",
+  "classes": ["Human Factors", "Aircraft", "Procedure", "Company Policy", "Documentation", "Parts and Tools", "Other Operations"],
+  "mapping": {
+    "Human Factors": "Human Factors",
+    "Aircraft": "Aircraft",
+    "Procedure": "Procedure",
+    "Company Policy": "Company Policy",
+    "Manuals": "Documentation",
+    "MEL": "Documentation",
+    "Chart Or Publication": "Documentation",
+    "Logbook Entry": "Documentation",
+    "Equipment / Tooling": "Parts and Tools",
+    "Incorrect / Not Installed / Unavailable Part": "Parts and Tools",
+    "Environment - Non Weather Related": "Other Operations",
+    "Weather": "Other Operations",
+    "Airport": "Other Operations",
+    "Staffing": "Other Operations",
+    "Software and Automation": "Other Operations",
+    "ATC Equipment / Nav Facility / Buildings": "Other Operations",
+    "Airspace Structure": "Other Operations"
+  }
+}

@@ -1,1 +1,13 @@
 node_modules/
+
+# Dados brutos de avaliação: baixados da fonte e conferidos pelo manifesto
+evaluation/datasets/raw/
+evaluation/datasets/clean/
+
+__pycache__/
+.pytest_cache/
+
+.venv/
+*.egg-info/
+apps/ai-worker/.runtime/
+/.env

@@ -1,0 +1,32 @@
+{
+  "name": "asrs-hf-2012-2022",
+  "source": "https://huggingface.co/datasets/elihoole/asrs-aviation-reports",
+  "revision": "f1e681e92cddae20d01fc498d685f1cf6a052d34",
+  "declared_license": "apache-2.0",
+  "origin": "NASA Aviation Safety Reporting System (ASRS)",
+  "retrieved_at": "2026-12-22",
+  "raw_directory": "raw",
+  "files": [
+    {
+      "path": "asrs-aviation-reports-train.jsonl",
+      "source_split": "train",
+      "bytes": 270248264,
+      "sha256": "1b9300b926774d2ba025552db0bbd3894891c69ddb1f43f85fc4f5241221f101",
+      "records": 38655
+    },
+    {
+      "path": "asrs-aviation-reports-validation.jsonl",
+      "source_split": "validation",
+      "bytes": 29941842,
+      "sha256": "6734d8823eba239b1b296e7bfa606407659903bfb4e614ed7f4864aea65cce1c",
+      "records": 4295
+    },
+    {
+      "path": "asrs-aviation-reports-test.jsonl",
+      "source_split": "test",
+      "bytes": 33260860,
+      "sha256": "56272a11b62c1b17137b638b99b7f05c105a9eaf3443165e7de5b844fd8a735a",
+      "records": 4773
+    }
+  ]
+}

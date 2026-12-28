@@ -39,6 +39,10 @@ Propomos um corpus versionado do ASRS, com recorte inicial de manutenção ou co
 
 ## Confirmação e revisão
 
+### Implementação inicial de pesquisa
+
+O [protocolo da fase 1](../phase-1/plan.md), autorizado em 25/12/2026, operacionaliza o recorte de manutenção com 2.089 relatos após a limpeza, sete classes derivadas de `Primary Problem` e partições agrupadas de desenvolvimento, calibração e teste. A meta aproximada de 5.000 foi ajustada à cobertura disponível. O baseline mede concordância com o problema principal histórico; a taxonomia de tipo de incidente e a avaliação de fatores e revisão humana continuam no escopo futuro. O teste final permanece reservado para a comparação com o motor. Essa execução não representa aceitação das demais decisões propostas neste ADR.
+
 Reconstruir as partições a partir de um manifesto e verificar duplicatas e ausência de campos de referência nas entradas. Reavaliar a taxonomia ou o recorte se houver classes sem cobertura ou concordância humana insuficiente. Revisores disponíveis e limiares de qualidade seguem pendentes.
 
 ## Decisões relacionadas

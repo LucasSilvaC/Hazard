@@ -1,0 +1,3420 @@
+{
+  "test_evaluated": false,
+  "classes": [
+    "Human Factors",
+    "Aircraft",
+    "Procedure",
+    "Company Policy",
+    "Documentation",
+    "Parts and Tools",
+    "Other Operations"
+  ],
+  "sample_counts": {
+    "development": 1254,
+    "calibration": 418,
+    "test": 417
+  },
+  "calibration": {
+    "logistic_regression": {
+      "macro_f1": 0.3090702813343307,
+      "accuracy": 0.44976076555023925,
+      "per_class": {
+        "Human Factors": {
+          "precision": 0.5384615384615384,
+          "recall": 0.5384615384615384,
+          "f1-score": 0.5384615384615384,
+          "support": 143.0
+        },
+        "Aircraft": {
+          "precision": 0.496,
+          "recall": 0.7380952380952381,
+          "f1-score": 0.5933014354066986,
+          "support": 84.0
+        },
+        "Procedure": {
+          "precision": 0.34177215189873417,
+          "recall": 0.2727272727272727,
+          "f1-score": 0.30337078651685395,
+          "support": 99.0
+        },
+        "Company Policy": {
+          "precision": 0.30303030303030304,
+          "recall": 0.37037037037037035,
+          "f1-score": 0.3333333333333333,
+          "support": 27.0
+        },
+        "Documentation": {
+          "precision": 0.36666666666666664,
+          "recall": 0.2972972972972973,
+          "f1-score": 0.3283582089552239,
+          "support": 37.0
+        },
+        "Parts and Tools": {
+          "precision": 0.125,
+          "recall": 0.045454545454545456,
+          "f1-score": 0.06666666666666667,
+          "support": 22.0
+        },
+        "Other Operations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 6.0
+        },
+        "accuracy": 0.44976076555023925,
+        "macro avg": {
+          "precision": 0.31013295143674885,
+          "recall": 0.32320089462946605,
+          "f1-score": 0.3090702813343307,
+          "support": 418.0
+        },
+        "weighted avg": {
+          "precision": 0.42344001886712807,
+          "recall": 0.44976076555023925,
+          "f1-score": 0.42939461444339994,
+          "support": 418.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          77,
+          22,
+          23,
+          11,
+          7,
+          3,
+          0
+        ],
+        [
+          8,
+          62,
+          13,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          24,
+          29,
+          27,
+          11,
+          6,
+          2,
+          0
+        ],
+        [
+          8,
+          2,
+          5,
+          10,
+          2,
+          0,
+          0
+        ],
+        [
+          11,
+          7,
+          6,
+          0,
+          11,
+          2,
+          0
+        ],
+        [
+          11,
+          3,
+          3,
+          1,
+          3,
+          1,
+          0
+        ],
+        [
+          4,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "majority": {
+      "macro_f1": 0.07282913165266106,
+      "accuracy": 0.34210526315789475,
+      "per_class": {
+        "Human Factors": {
+          "precision": 0.34210526315789475,
+          "recall": 1.0,
+          "f1-score": 0.5098039215686274,
+          "support": 143.0
+        },
+        "Aircraft": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 84.0
+        },
+        "Procedure": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 99.0
+        },
+        "Company Policy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 27.0
+        },
+        "Documentation": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 37.0
+        },
+        "Parts and Tools": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 22.0
+        },
+        "Other Operations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 6.0
+        },
+        "accuracy": 0.34210526315789475,
+        "macro avg": {
+          "precision": 0.048872180451127824,
+          "recall": 0.14285714285714285,
+          "f1-score": 0.07282913165266106,
+          "support": 418.0
+        },
+        "weighted avg": {
+          "precision": 0.1170360110803324,
+          "recall": 0.34210526315789475,
+          "f1-score": 0.174406604747162,
+          "support": 418.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          143,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          84,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          99,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          27,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          37,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "cross_validation": {
+    "method": "StratifiedGroupKFold",
+    "n_splits": 3,
+    "seed": 42,
+    "folds": [
+      {
+        "training_records": 836,
+        "validation_records": 418,
+        "shared_groups": 0,
+        "logistic_regression_macro_f1": 0.3535473965746448,
+        "majority_macro_f1": 0.07282913165266106
+      },
+      {
+        "training_records": 836,
+        "validation_records": 418,
+        "shared_groups": 0,
+        "logistic_regression_macro_f1": 0.31624379529057844,
+        "majority_macro_f1": 0.07320793085917641
+      },
+      {
+        "training_records": 836,
+        "validation_records": 418,
+        "shared_groups": 0,
+        "logistic_regression_macro_f1": 0.3546811615665887,
+        "majority_macro_f1": 0.07282913165266106
+      }
+    ],
+    "summary": {
+      "logistic_regression_macro_f1": {
+        "mean": 0.34149078447727066,
+        "sample_std": 0.02187188156078379
+      },
+      "majority_macro_f1": {
+        "mean": 0.07295539805483284,
+        "sample_std": 0.00021869982385045944
+      }
+    }
+  },
+  "paired_group_bootstrap": {
+    "repetitions": 1000,
+    "seed": 42,
+    "groups": 418,
+    "macro_f1_difference": 0.23624114968166962,
+    "percentile_interval_95": [
+      0.19231339028108416,
+      0.28033684235143386
+    ]
+  },
+  "timing": {
+    "train_seconds": 1.2992561999708414,
+    "calibration_predict_seconds": 0.10989710001740605,
+    "calibration_predict_ms_per_report": 0.26291172252967954
+  },
+  "features": {
+    "input_fields": [
+      "narrative"
+    ],
+    "vocabulary_size": 40207
+  },
+  "calibration_year_slices": {
+    "2012": {
+      "records": 65,
+      "logistic_regression_accuracy": 0.5230769230769231,
+      "majority_accuracy": 0.5076923076923077
+    },
+    "2013": {
+      "records": 45,
+      "logistic_regression_accuracy": 0.5333333333333333,
+      "majority_accuracy": 0.4222222222222222
+    },
+    "2014": {
+      "records": 33,
+      "logistic_regression_accuracy": 0.6060606060606061,
+      "majority_accuracy": 0.6060606060606061
+    },
+    "2015": {
+      "records": 34,
+      "logistic_regression_accuracy": 0.38235294117647056,
+      "majority_accuracy": 0.4411764705882353
+    },
+    "2016": {
+      "records": 15,
+      "logistic_regression_accuracy": 0.26666666666666666,
+      "majority_accuracy": 0.3333333333333333
+    },
+    "2017": {
+      "records": 29,
+      "logistic_regression_accuracy": 0.3793103448275862,
+      "majority_accuracy": 0.4827586206896552
+    },
+    "2018": {
+      "records": 14,
+      "logistic_regression_accuracy": 0.42857142857142855,
+      "majority_accuracy": 0.35714285714285715
+    },
+    "2019": {
+      "records": 70,
+      "logistic_regression_accuracy": 0.4,
+      "majority_accuracy": 0.2
+    },
+    "2020": {
+      "records": 47,
+      "logistic_regression_accuracy": 0.40425531914893614,
+      "majority_accuracy": 0.14893617021276595
+    },
+    "2021": {
+      "records": 61,
+      "logistic_regression_accuracy": 0.39344262295081966,
+      "majority_accuracy": 0.18032786885245902
+    },
+    "2022": {
+      "records": 5,
+      "logistic_regression_accuracy": 1.0,
+      "majority_accuracy": 0.0
+    }
+  },
+  "predictions": [
+    {
+      "accession_number": "1000806",
+      "group_id": "1000806",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1001400",
+      "group_id": "1001400",
+      "target": "Parts and Tools",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1003311",
+      "group_id": "1003311",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1005945",
+      "group_id": "1005945",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1007003",
+      "group_id": "1007003",
+      "target": "Human Factors",
+      "predicted": "Parts and Tools",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1007451",
+      "group_id": "1007451",
+      "target": "Documentation",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1007980",
+      "group_id": "1007980",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1008475",
+      "group_id": "1008475",
+      "target": "Human Factors",
+      "predicted": "Parts and Tools",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1008744",
+      "group_id": "1008383",
+      "target": "Human Factors",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1008834",
+      "group_id": "1008834",
+      "target": "Documentation",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1009166",
+      "group_id": "1009166",
+      "target": "Company Policy",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1009543",
+      "group_id": "1009543",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1010224",
+      "group_id": "1010224",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1010625",
+      "group_id": "1010625",
+      "target": "Company Policy",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1011548",
+      "group_id": "1011548",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1015418",
+      "group_id": "1015418",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1015508",
+      "group_id": "1015508",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1016945",
+      "group_id": "1016945",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1018008",
+      "group_id": "1018008",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1018509",
+      "group_id": "1018509",
+      "target": "Parts and Tools",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1019071",
+      "group_id": "1019071",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1024006",
+      "group_id": "1024006",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1024523",
+      "group_id": "1024523",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1024845",
+      "group_id": "1024845",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1028924",
+      "group_id": "1028924",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1031075",
+      "group_id": "1031075",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1031427",
+      "group_id": "1031427",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1032553",
+      "group_id": "1032553",
+      "target": "Human Factors",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1032567",
+      "group_id": "1032567",
+      "target": "Documentation",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1034156",
+      "group_id": "1034156",
+      "target": "Documentation",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1035313",
+      "group_id": "1035313",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1035320",
+      "group_id": "1035320",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1037361",
+      "group_id": "1037361",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1038674",
+      "group_id": "1038674",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1039208",
+      "group_id": "1039208",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1042351",
+      "group_id": "1042351",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1047520",
+      "group_id": "1047520",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1047912",
+      "group_id": "1047912",
+      "target": "Human Factors",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1048535",
+      "group_id": "1048535",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1050162",
+      "group_id": "1050162",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1052051",
+      "group_id": "1052051",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1053740",
+      "group_id": "1053740",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1053924",
+      "group_id": "1053924",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1053925",
+      "group_id": "1053925",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1054913",
+      "group_id": "1054913",
+      "target": "Company Policy",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1057301",
+      "group_id": "1057301",
+      "target": "Aircraft",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1057470",
+      "group_id": "1057470",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1058405",
+      "group_id": "1058405",
+      "target": "Documentation",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1062241",
+      "group_id": "1062241",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1062250",
+      "group_id": "1062250",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1062796",
+      "group_id": "1062796",
+      "target": "Company Policy",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1064368",
+      "group_id": "1064368",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1065030",
+      "group_id": "1065030",
+      "target": "Human Factors",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1065126",
+      "group_id": "1065126",
+      "target": "Company Policy",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1067434",
+      "group_id": "1067434",
+      "target": "Parts and Tools",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1070105",
+      "group_id": "1070105",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1073340",
+      "group_id": "1073340",
+      "target": "Company Policy",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1073648",
+      "group_id": "1073648",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1075768",
+      "group_id": "1075768",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1077517",
+      "group_id": "1077517",
+      "target": "Aircraft",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1079698",
+      "group_id": "1079698",
+      "target": "Company Policy",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1081200",
+      "group_id": "1081200",
+      "target": "Documentation",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1082255",
+      "group_id": "1082255",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1084838",
+      "group_id": "1084838",
+      "target": "Documentation",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1087504",
+      "group_id": "1087504",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1087985",
+      "group_id": "1087985",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1088120",
+      "group_id": "1088120",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1089919",
+      "group_id": "1089919",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1091568",
+      "group_id": "1091568",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1093611",
+      "group_id": "1093611",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1094131",
+      "group_id": "1094131",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1094921",
+      "group_id": "1094921",
+      "target": "Documentation",
+      "predicted": "Parts and Tools",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1094924",
+      "group_id": "1094924",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1095680",
+      "group_id": "1095679",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1097918",
+      "group_id": "1097918",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1102943",
+      "group_id": "1102943",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1105276",
+      "group_id": "1105276",
+      "target": "Parts and Tools",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1105301",
+      "group_id": "1105301",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1106117",
+      "group_id": "1106117",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1106987",
+      "group_id": "1106987",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1107876",
+      "group_id": "1107876",
+      "target": "Documentation",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1107879",
+      "group_id": "1107879",
+      "target": "Aircraft",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1116942",
+      "group_id": "1116942",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1118765",
+      "group_id": "1118765",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1119842",
+      "group_id": "1119842",
+      "target": "Human Factors",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1121182",
+      "group_id": "1121182",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1121463",
+      "group_id": "1121463",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1124093",
+      "group_id": "1124093",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1125111",
+      "group_id": "1125111",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1127027",
+      "group_id": "1127027",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1127487",
+      "group_id": "1127487",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1135239",
+      "group_id": "1135239",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1139140",
+      "group_id": "1139140",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1139164",
+      "group_id": "1139164",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1142276",
+      "group_id": "1142276",
+      "target": "Company Policy",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1142277",
+      "group_id": "1142277",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1150642",
+      "group_id": "1150642",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1150643",
+      "group_id": "1150643",
+      "target": "Documentation",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1150648",
+      "group_id": "1150648",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1158266",
+      "group_id": "1158266",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1158397",
+      "group_id": "1158397",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1160826",
+      "group_id": "1160826",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1163004",
+      "group_id": "1163004",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1163449",
+      "group_id": "1163449",
+      "target": "Parts and Tools",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1167537",
+      "group_id": "1167537",
+      "target": "Documentation",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1168040",
+      "group_id": "1168040",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1170264",
+      "group_id": "1170264",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1171883",
+      "group_id": "1171883",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1181914",
+      "group_id": "1181914",
+      "target": "Human Factors",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1188722",
+      "group_id": "1188722",
+      "target": "Procedure",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1190560",
+      "group_id": "1190560",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1190764",
+      "group_id": "1190764",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1194188",
+      "group_id": "1194188",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1195312",
+      "group_id": "1195312",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1195507",
+      "group_id": "1195507",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1196392",
+      "group_id": "1196392",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1202592",
+      "group_id": "1202592",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1204251",
+      "group_id": "1204251",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1206911",
+      "group_id": "1206911",
+      "target": "Procedure",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1208973",
+      "group_id": "1208973",
+      "target": "Parts and Tools",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1209188",
+      "group_id": "1209188",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1214901",
+      "group_id": "1214901",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1214972",
+      "group_id": "1214972",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1215846",
+      "group_id": "1215846",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1219541",
+      "group_id": "1219541",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1226967",
+      "group_id": "1226967",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1227329",
+      "group_id": "1227329",
+      "target": "Human Factors",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1235135",
+      "group_id": "1235135",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1235374",
+      "group_id": "1235374",
+      "target": "Human Factors",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1235592",
+      "group_id": "1235592",
+      "target": "Documentation",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1238658",
+      "group_id": "1238658",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1240583",
+      "group_id": "1240583",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1241805",
+      "group_id": "1241805",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1244448",
+      "group_id": "1244448",
+      "target": "Parts and Tools",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1246128",
+      "group_id": "1246128",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1248047",
+      "group_id": "1248047",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1252586",
+      "group_id": "1252586",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1258369",
+      "group_id": "1258369",
+      "target": "Company Policy",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1258423",
+      "group_id": "1258423",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1259130",
+      "group_id": "1259130",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1262805",
+      "group_id": "1262805",
+      "target": "Human Factors",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1263756",
+      "group_id": "1263756",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1265846",
+      "group_id": "1265846",
+      "target": "Company Policy",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1268148",
+      "group_id": "1268148",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1270457",
+      "group_id": "1270457",
+      "target": "Documentation",
+      "predicted": "Parts and Tools",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1270663",
+      "group_id": "1270663",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1270752",
+      "group_id": "1270752",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1273821",
+      "group_id": "1273821",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1274468",
+      "group_id": "1274468",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1278433",
+      "group_id": "1278433",
+      "target": "Documentation",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1284236",
+      "group_id": "1284236",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1284535",
+      "group_id": "1284535",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1287819",
+      "group_id": "1287819",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1289759",
+      "group_id": "1289759",
+      "target": "Documentation",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1295814",
+      "group_id": "1295814",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1310222",
+      "group_id": "1310222",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1310813",
+      "group_id": "1310813",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1310958",
+      "group_id": "1310958",
+      "target": "Parts and Tools",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1312453",
+      "group_id": "1312453",
+      "target": "Parts and Tools",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1315353",
+      "group_id": "1315353",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1322126",
+      "group_id": "1322126",
+      "target": "Parts and Tools",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1322235",
+      "group_id": "1322235",
+      "target": "Parts and Tools",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1322654",
+      "group_id": "1322654",
+      "target": "Human Factors",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1323068",
+      "group_id": "1323068",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1323994",
+      "group_id": "1323994",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1325537",
+      "group_id": "1325537",
+      "target": "Aircraft",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1326570",
+      "group_id": "1326569",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1333609",
+      "group_id": "1333609",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1334036",
+      "group_id": "1334036",
+      "target": "Human Factors",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1340946",
+      "group_id": "1340946",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1344475",
+      "group_id": "1344475",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1345898",
+      "group_id": "1345898",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1352176",
+      "group_id": "1352176",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1355104",
+      "group_id": "1355104",
+      "target": "Other Operations",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1366195",
+      "group_id": "1366195",
+      "target": "Parts and Tools",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1366948",
+      "group_id": "1366948",
+      "target": "Procedure",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1380477",
+      "group_id": "1380477",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1420603",
+      "group_id": "1420603",
+      "target": "Documentation",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1421628",
+      "group_id": "1421628",
+      "target": "Company Policy",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1428180",
+      "group_id": "1428180",
+      "target": "Company Policy",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1437320",
+      "group_id": "1437320",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1440214",
+      "group_id": "1440214",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1441750",
+      "group_id": "1441750",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1443186",
+      "group_id": "1443186",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1447418",
+      "group_id": "1447418",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1452198",
+      "group_id": "1452198",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1453267",
+      "group_id": "1453267",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1456057",
+      "group_id": "1456057",
+      "target": "Company Policy",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1458136",
+      "group_id": "1458136",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1460450",
+      "group_id": "1460450",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1461536",
+      "group_id": "1461536",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1463245",
+      "group_id": "1463245",
+      "target": "Documentation",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1465118",
+      "group_id": "1465118",
+      "target": "Procedure",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1466616",
+      "group_id": "1466616",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1467647",
+      "group_id": "1467647",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1473709",
+      "group_id": "1473709",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1477782",
+      "group_id": "1477782",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1480038",
+      "group_id": "1480038",
+      "target": "Documentation",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1480134",
+      "group_id": "1480134",
+      "target": "Aircraft",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1482118",
+      "group_id": "1482118",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1482256",
+      "group_id": "1482256",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1482338",
+      "group_id": "1482338",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1487596",
+      "group_id": "1487596",
+      "target": "Parts and Tools",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1491092",
+      "group_id": "1491092",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1501864",
+      "group_id": "1501864",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1545071",
+      "group_id": "1545071",
+      "target": "Other Operations",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1563886",
+      "group_id": "1563886",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1564822",
+      "group_id": "1564822",
+      "target": "Company Policy",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1572589",
+      "group_id": "1572589",
+      "target": "Procedure",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1574956",
+      "group_id": "1574956",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1576116",
+      "group_id": "1576116",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1578963",
+      "group_id": "1578963",
+      "target": "Parts and Tools",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1580753",
+      "group_id": "1580753",
+      "target": "Parts and Tools",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1580758",
+      "group_id": "1580758",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1583088",
+      "group_id": "1583088",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1586779",
+      "group_id": "1586779",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1595945",
+      "group_id": "1595945",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1599960",
+      "group_id": "1599960",
+      "target": "Human Factors",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1616130",
+      "group_id": "1616130",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1617870",
+      "group_id": "1617870",
+      "target": "Company Policy",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1625860",
+      "group_id": "1625860",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1627530",
+      "group_id": "1627526",
+      "target": "Company Policy",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1629690",
+      "group_id": "1629690",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1630272",
+      "group_id": "1630272",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1634815",
+      "group_id": "1634815",
+      "target": "Aircraft",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1635046",
+      "group_id": "1635046",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1642690",
+      "group_id": "1642690",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1649212",
+      "group_id": "1649212",
+      "target": "Company Policy",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1651107",
+      "group_id": "1651107",
+      "target": "Human Factors",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1656348",
+      "group_id": "1656348",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1659268",
+      "group_id": "1659268",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1660043",
+      "group_id": "1660043",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1660606",
+      "group_id": "1660601",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1661139",
+      "group_id": "1661139",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1662336",
+      "group_id": "1662336",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1663731",
+      "group_id": "1663731",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1663825",
+      "group_id": "1663825",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1664098",
+      "group_id": "1664098",
+      "target": "Company Policy",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1664207",
+      "group_id": "1664207",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1664481",
+      "group_id": "1664481",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1664942",
+      "group_id": "1664942",
+      "target": "Documentation",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1669178",
+      "group_id": "1669178",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1669827",
+      "group_id": "1669827",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1670063",
+      "group_id": "1670063",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1671694",
+      "group_id": "1671694",
+      "target": "Company Policy",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1674445",
+      "group_id": "1674445",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1675679",
+      "group_id": "1675679",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1676888",
+      "group_id": "1676888",
+      "target": "Procedure",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1678739",
+      "group_id": "1678739",
+      "target": "Company Policy",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1681437",
+      "group_id": "1681437",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1681828",
+      "group_id": "1681828",
+      "target": "Documentation",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1682457",
+      "group_id": "1682457",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1682584",
+      "group_id": "1682584",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1683056",
+      "group_id": "1683056",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1683481",
+      "group_id": "1683481",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1684114",
+      "group_id": "1684114",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1684125",
+      "group_id": "1684125",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1684159",
+      "group_id": "1684159",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1684644",
+      "group_id": "1684644",
+      "target": "Procedure",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1684947",
+      "group_id": "1684947",
+      "target": "Documentation",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1685734",
+      "group_id": "1685734",
+      "target": "Documentation",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1685804",
+      "group_id": "1685804",
+      "target": "Procedure",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1686795",
+      "group_id": "1686795",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1688291",
+      "group_id": "1688291",
+      "target": "Human Factors",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1688807",
+      "group_id": "1688807",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1690577",
+      "group_id": "1690577",
+      "target": "Documentation",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1691136",
+      "group_id": "1691136",
+      "target": "Documentation",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1691207",
+      "group_id": "1691207",
+      "target": "Documentation",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1691456",
+      "group_id": "1691456",
+      "target": "Procedure",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1691748",
+      "group_id": "1691748",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1692138",
+      "group_id": "1692138",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1692159",
+      "group_id": "1692159",
+      "target": "Parts and Tools",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1692213",
+      "group_id": "1692213",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1692404",
+      "group_id": "1692404",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1696409",
+      "group_id": "1696409",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1697009",
+      "group_id": "1697009",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1697560",
+      "group_id": "1697560",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1699078",
+      "group_id": "1699078",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1700461",
+      "group_id": "1700461",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1701125",
+      "group_id": "1701125",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1703346",
+      "group_id": "1703346",
+      "target": "Parts and Tools",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1703351",
+      "group_id": "1703351",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1705285",
+      "group_id": "1705285",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1709329",
+      "group_id": "1709329",
+      "target": "Procedure",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1710550",
+      "group_id": "1710550",
+      "target": "Procedure",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1712091",
+      "group_id": "1712091",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1713389",
+      "group_id": "1713389",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1714509",
+      "group_id": "1714509",
+      "target": "Documentation",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1715162",
+      "group_id": "1715162",
+      "target": "Documentation",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1715838",
+      "group_id": "1715838",
+      "target": "Documentation",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1716239",
+      "group_id": "1716239",
+      "target": "Parts and Tools",
+      "predicted": "Parts and Tools",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1718288",
+      "group_id": "1718288",
+      "target": "Parts and Tools",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1725168",
+      "group_id": "1725168",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1726240",
+      "group_id": "1726240",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1727005",
+      "group_id": "1727005",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1737038",
+      "group_id": "1737038",
+      "target": "Company Policy",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1739381",
+      "group_id": "1739381",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1739577",
+      "group_id": "1739577",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1740090",
+      "group_id": "1740090",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1742738",
+      "group_id": "1742738",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1743163",
+      "group_id": "1743163",
+      "target": "Company Policy",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1747114",
+      "group_id": "1747114",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1747998",
+      "group_id": "1747998",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1748197",
+      "group_id": "1748197",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1748965",
+      "group_id": "1748965",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1749669",
+      "group_id": "1749669",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1749672",
+      "group_id": "1749672",
+      "target": "Company Policy",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1749916",
+      "group_id": "1749916",
+      "target": "Procedure",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1750260",
+      "group_id": "1750260",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1750511",
+      "group_id": "1750511",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1753006",
+      "group_id": "1753006",
+      "target": "Procedure",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1754250",
+      "group_id": "1754250",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1754513",
+      "group_id": "1754513",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1754520",
+      "group_id": "1754520",
+      "target": "Company Policy",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1754534",
+      "group_id": "1754534",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1756732",
+      "group_id": "1756732",
+      "target": "Procedure",
+      "predicted": "Parts and Tools",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1756901",
+      "group_id": "1756901",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1757267",
+      "group_id": "1757267",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1759523",
+      "group_id": "1759523",
+      "target": "Human Factors",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1761530",
+      "group_id": "1761530",
+      "target": "Documentation",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1763777",
+      "group_id": "1763777",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1764168",
+      "group_id": "1764168",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1765353",
+      "group_id": "1765353",
+      "target": "Documentation",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1767971",
+      "group_id": "1767971",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1768194",
+      "group_id": "1768194",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1771422",
+      "group_id": "1771422",
+      "target": "Procedure",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1772633",
+      "group_id": "1772633",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1773757",
+      "group_id": "1773757",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1774099",
+      "group_id": "1774099",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1776784",
+      "group_id": "1776784",
+      "target": "Procedure",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1777153",
+      "group_id": "1777153",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1777501",
+      "group_id": "1777501",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1777766",
+      "group_id": "1777766",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1778255",
+      "group_id": "1778255",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1778358",
+      "group_id": "1778358",
+      "target": "Company Policy",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1778777",
+      "group_id": "1778777",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1780423",
+      "group_id": "1780423",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1780820",
+      "group_id": "1780820",
+      "target": "Aircraft",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1782458",
+      "group_id": "1782458",
+      "target": "Other Operations",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1782509",
+      "group_id": "1782509",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1783745",
+      "group_id": "1783745",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1784887",
+      "group_id": "1784887",
+      "target": "Other Operations",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1785284",
+      "group_id": "1785284",
+      "target": "Company Policy",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1785315",
+      "group_id": "1785315",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1794652",
+      "group_id": "1794652",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1796355",
+      "group_id": "1796355",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1798831",
+      "group_id": "1798831",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1799858",
+      "group_id": "1799858",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1800749",
+      "group_id": "1800749",
+      "target": "Procedure",
+      "predicted": "Parts and Tools",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1802220",
+      "group_id": "1802220",
+      "target": "Documentation",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1803821",
+      "group_id": "1801864",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1804555",
+      "group_id": "1804555",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1805189",
+      "group_id": "1805189",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1805191",
+      "group_id": "1805191",
+      "target": "Parts and Tools",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1806415",
+      "group_id": "1806415",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1809482",
+      "group_id": "1809482",
+      "target": "Other Operations",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1810168",
+      "group_id": "1810168",
+      "target": "Documentation",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1811368",
+      "group_id": "1811368",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1813085",
+      "group_id": "1813085",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1817841",
+      "group_id": "1817841",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1818252",
+      "group_id": "1818252",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1818349",
+      "group_id": "1818349",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1818480",
+      "group_id": "1818480",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1820996",
+      "group_id": "1820996",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1821087",
+      "group_id": "1821087",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1822302",
+      "group_id": "1822302",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1830581",
+      "group_id": "1830581",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1833425",
+      "group_id": "1833425",
+      "target": "Other Operations",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1834456",
+      "group_id": "1834456",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1835432",
+      "group_id": "1835432",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1836639",
+      "group_id": "1836639",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1836764",
+      "group_id": "1836764",
+      "target": "Procedure",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1836765",
+      "group_id": "1836765",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1838494",
+      "group_id": "1838494",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1839475",
+      "group_id": "1839451",
+      "target": "Documentation",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1840136",
+      "group_id": "1840136",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1842134",
+      "group_id": "1842134",
+      "target": "Documentation",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1843976",
+      "group_id": "1843976",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1845075",
+      "group_id": "1844490",
+      "target": "Parts and Tools",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1845711",
+      "group_id": "1845711",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1847547",
+      "group_id": "1847547",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1848295",
+      "group_id": "1848295",
+      "target": "Documentation",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1848578",
+      "group_id": "1848578",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1850413",
+      "group_id": "1850413",
+      "target": "Human Factors",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1850643",
+      "group_id": "1850642",
+      "target": "Procedure",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1850691",
+      "group_id": "1850691",
+      "target": "Company Policy",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1851846",
+      "group_id": "1851846",
+      "target": "Aircraft",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1852185",
+      "group_id": "1852185",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1856331",
+      "group_id": "1856331",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1861138",
+      "group_id": "1861138",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1862491",
+      "group_id": "1862491",
+      "target": "Human Factors",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1862492",
+      "group_id": "1862492",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1862755",
+      "group_id": "1862755",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1862865",
+      "group_id": "1862865",
+      "target": "Documentation",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1864131",
+      "group_id": "1864131",
+      "target": "Procedure",
+      "predicted": "Procedure",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1865347",
+      "group_id": "1865347",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1865747",
+      "group_id": "1865747",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1868345",
+      "group_id": "1868345",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1869381",
+      "group_id": "1869381",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1872340",
+      "group_id": "1872340",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1873281",
+      "group_id": "1873281",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1874988",
+      "group_id": "1874988",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "1875933",
+      "group_id": "1875933",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "987753",
+      "group_id": "987753",
+      "target": "Human Factors",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "988529",
+      "group_id": "988529",
+      "target": "Parts and Tools",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "989381",
+      "group_id": "989381",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "991463",
+      "group_id": "991463",
+      "target": "Human Factors",
+      "predicted": "Parts and Tools",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "993461",
+      "group_id": "993461",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "993545",
+      "group_id": "993545",
+      "target": "Aircraft",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "994789",
+      "group_id": "994789",
+      "target": "Documentation",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "995436",
+      "group_id": "995436",
+      "target": "Aircraft",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "995865",
+      "group_id": "995865",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "995965",
+      "group_id": "995965",
+      "target": "Human Factors",
+      "predicted": "Human Factors",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "996286",
+      "group_id": "996286",
+      "target": "Procedure",
+      "predicted": "Company Policy",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "997520",
+      "group_id": "997520",
+      "target": "Human Factors",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "998255",
+      "group_id": "998255",
+      "target": "Procedure",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "998852",
+      "group_id": "998852",
+      "target": "Aircraft",
+      "predicted": "Aircraft",
+      "majority": "Human Factors"
+    },
+    {
+      "accession_number": "998905",
+      "group_id": "998905",
+      "target": "Human Factors",
+      "predicted": "Documentation",
+      "majority": "Human Factors"
+    }
+  ],
+  "reproducibility": {
+    "manifest_sha256": "fe1afb267c588e0f5b1bfde68cc8038878f950ccf16adff1961a542aad994ff0",
+    "source_sha256": {
+      "evaluation/hazard_eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evaluation/hazard_eval/asrs.py": "5eb386706b1e1ba138148c1a4ccb2e99cb7a6ecf2ee267519d6ff95c9326c681",
+      "evaluation/hazard_eval/asrs_taxonomy.py": "3b4bdd483853713e806864cb8b486e2e7d64abe94be7b6104b16b9bd48284b8c",
+      "evaluation/hazard_eval/baseline.py": "82bb332610fb20f94519aa56b293f0ef5a9516295d880a94a4a1f01740486a85",
+      "evaluation/hazard_eval/clean.py": "a527dc3c2d48f8ba4d278643286455f5350882ff207ef8a489c1d95ffcfe4876",
+      "evaluation/hazard_eval/partition.py": "112aea29589a0c0f972de0087d5e0a9b60c1801c5cedd6fad0fe404f041017c0",
+      "evaluation/hazard_eval/profile.py": "5d6381e41e80a6ecdbca2f43d87f8bcfe6203834c525f7f361153698ed6fe17a",
+      "evaluation/pyproject.toml": "d857028c1e88904ce3cf8ca2cb2835e3bb8f9e0218bedb10f62c06982c6badfd",
+      "evaluation/requirements.txt": "76ffacf83ba04fc858da6d5187c97bb4658970af7ed8b471499bec22e115b2a4",
+      "docs/phase-1/plan.md": "af4aad600e8c9a0bde6e99d3130057d644845c8acbcfa1fedc0948a6e86926e9"
+    },
+    "git_revision": "f52b613df2a7c99116afed0cb2f755c1f0ef61d0",
+    "git_dirty": true,
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "logical_cpus": 16,
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.7.0",
+      "narwhals": "2.26.0"
+    },
+    "config": {
+      "seed": 42,
+      "tfidf": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "max_df": 1.0,
+        "sublinear_tf": true
+      },
+      "logistic_regression": {
+        "C": 1,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001
+      },
+      "thread_limit": 1,
+      "bootstrap_repetitions": 1000
+    }
+  },
+  "dataset": {
+    "name": "asrs-maintenance-v1",
+    "source_clean": {
+      "path": "clean/asrs-hf-2012-2022-clean-v1.jsonl",
+      "records": 37426,
+      "sha256": "aaad2454801f2441c69938bce5369fe3dff4b27b5b405e2f473c20508b451c12"
+    },
+    "taxonomy": {
+      "path": "taxonomy-v0.json",
+      "sha256": "f193cbe25dd302a7b18fb7fda34e62faa712cee673feca43bde94cea9797c8f4",
+      "name": "asrs-maintenance-primary-problem-v0"
+    },
+    "partitions": {
+      "development": {
+        "records": 1254,
+        "groups": 1252,
+        "class_counts": {
+          "Human Factors": 430,
+          "Documentation": 109,
+          "Parts and Tools": 64,
+          "Procedure": 299,
+          "Company Policy": 81,
+          "Aircraft": 253,
+          "Other Operations": 18
+        }
+      },
+      "calibration": {
+        "records": 418,
+        "groups": 418,
+        "class_counts": {
+          "Human Factors": 143,
+          "Parts and Tools": 22,
+          "Procedure": 99,
+          "Documentation": 37,
+          "Company Policy": 27,
+          "Aircraft": 84,
+          "Other Operations": 6
+        }
+      },
+      "test": {
+        "records": 417,
+        "groups": 417,
+        "class_counts": {
+          "Documentation": 36,
+          "Procedure": 99,
+          "Human Factors": 143,
+          "Parts and Tools": 22,
+          "Aircraft": 84,
+          "Company Policy": 27,
+          "Other Operations": 6
+        }
+      }
+    }
+  }
+}
