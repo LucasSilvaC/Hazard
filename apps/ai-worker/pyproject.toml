@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hazard-ai-worker"
+version = "0.2.0"
+description = "Motor local de pesquisa do Hazard com evidências verificáveis"
+requires-python = ">=3.12"
+dependencies = ["langgraph==1.3.6", "pydantic==2.14.4", "numpy==2.5.3"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "jsonschema==4.26.0", "ruff>=0.14"]
+benchmark = ["scikit-learn==1.9.1"]
+
+[project.scripts]
+hazard-worker = "hazard_worker.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hazard_worker*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "../../evaluation"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

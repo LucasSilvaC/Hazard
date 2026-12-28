@@ -1,0 +1,26 @@
+{
+  "schema_version": "local-worker-config.v1",
+  "base_url": "http://localhost:11434",
+  "timeout_seconds": 600,
+  "embedding": {
+    "model": "all-minilm:22m",
+    "digest": "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef",
+    "server_version": "0.40.26"
+  },
+  "inference": {
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "server_version": "0.40.26"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 32768,
+    "num_predict": 1800
+  },
+  "graph": {
+    "max_corrections": 1,
+    "provider_retries": 1,
+    "retrieval_k": 3
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "$defs": {
+    "AnalysisProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Classification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "determined",
+            "ambiguous",
+            "insufficient_evidence"
+          ],
+          "title": "Disposition",
+          "type": "string"
+        },
+        "factors": {
+          "items": {
+            "$ref": "#/$defs/Factor"
+          },
+          "title": "Factors",
+          "type": "array"
+        },
+        "narrative_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Narrative Sha256",
+          "type": "string"
+        },
+        "narrative_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Narrative Version",
+          "type": "string"
+        },
+        "report_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Report Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "analysis-proposal.v1",
+          "default": "analysis-proposal.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "uncertainty_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainty Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "report_id",
+        "narrative_version",
+        "narrative_sha256",
+        "disposition",
+        "classification",
+        "factors",
+        "uncertainty_reasons"
+      ],
+      "title": "AnalysisProposal",
+      "type": "object"
+    },
+    "Classification": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "label": {
+          "enum": [
+            "Human Factors",
+            "Aircraft",
+            "Procedure",
+            "Company Policy",
+            "Documentation",
+            "Parts and Tools",
+            "Other Operations"
+          ],
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "evidence"
+      ],
+      "title": "Classification",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "quote": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Quote",
+          "type": "string"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        }
+      },
+      "required": [
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Factor": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "statement": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement",
+        "evidence"
+      ],
+      "title": "Factor",
+      "type": "object"
+    },
+    "NarrativeReference": {
+      "additionalProperties": false,
+      "properties": {
+        "group_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Group Id",
+          "type": "string"
+        },
+        "narrative_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Narrative Sha256",
+          "type": "string"
+        },
+        "narrative_version": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Narrative Version",
+          "type": "string"
+        },
+        "report_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Report Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_id",
+        "group_id",
+        "narrative_version",
+        "narrative_sha256"
+      ],
+      "title": "NarrativeReference",
+      "type": "object"
+    }
+  },
+  "$id": "urn:hazard:analysis-result.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attempts": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Attempts",
+      "type": "array"
+    },
+    "errors": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Errors",
+      "type": "array"
+    },
+    "evidence_semantics": {
+      "const": "not_assessed",
+      "default": "not_assessed",
+      "title": "Evidence Semantics",
+      "type": "string"
+    },
+    "execution_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Execution Id",
+      "type": "string"
+    },
+    "graph_config": {
+      "additionalProperties": true,
+      "title": "Graph Config",
+      "type": "object"
+    },
+    "graph_version": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Graph Version",
+      "type": "string"
+    },
+    "inference_config": {
+      "additionalProperties": true,
+      "title": "Inference Config",
+      "type": "object"
+    },
+    "input": {
+      "$ref": "#/$defs/NarrativeReference"
+    },
+    "prompt_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prompt Sha256",
+      "type": "string"
+    },
+    "prompt_version": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "published": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AnalysisProposal"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "retrieval": {
+      "additionalProperties": true,
+      "title": "Retrieval",
+      "type": "object"
+    },
+    "review_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Review Reasons",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "analysis-result.v1",
+      "default": "analysis-result.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "review_required",
+        "technical_failure"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "execution_id",
+    "input",
+    "graph_version",
+    "graph_config",
+    "prompt_version",
+    "prompt_sha256",
+    "inference_config",
+    "retrieval",
+    "status",
+    "published",
+    "review_reasons",
+    "errors",
+    "attempts"
+  ],
+  "title": "AnalysisResult",
+  "type": "object"
+}

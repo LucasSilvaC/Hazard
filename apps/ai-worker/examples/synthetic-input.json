@@ -1,0 +1,8 @@
+{
+  "report_id": "synthetic-maintenance-1",
+  "group_id": "synthetic-group-1",
+  "narrative_version": "synthetic.v1",
+  "narrative_sha256": "35728cf340059567d37ab2aa928d905c7337dd6f5821849bff0944aca5036a4c",
+  "schema_version": "analysis-input.v1",
+  "narrative": "The mechanic reported fatigue after a double shift. The panel fasteners were left loose."
+}

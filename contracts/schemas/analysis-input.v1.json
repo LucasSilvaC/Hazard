@@ -1,0 +1,51 @@
+{
+  "$id": "urn:hazard:analysis-input.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "group_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Group Id",
+      "type": "string"
+    },
+    "narrative": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Narrative",
+      "type": "string"
+    },
+    "narrative_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Narrative Sha256",
+      "type": "string"
+    },
+    "narrative_version": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Narrative Version",
+      "type": "string"
+    },
+    "report_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "analysis-input.v1",
+      "default": "analysis-input.v1",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "group_id",
+    "narrative_version",
+    "narrative_sha256",
+    "narrative"
+  ],
+  "title": "AnalysisInput",
+  "type": "object"
+}
