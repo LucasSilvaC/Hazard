@@ -12,12 +12,14 @@ dependencies = ["langgraph==1.3.6", "pydantic==2.14.4", "numpy==2.5.3"]
 [project.optional-dependencies]
 dev = ["pytest==9.2.0", "jsonschema==4.26.0", "ruff>=0.14"]
 benchmark = ["scikit-learn==1.9.1"]
+queue = ["psycopg[binary]==3.3.4"]
 
 [project.scripts]
 hazard-worker = "hazard_worker.cli:main"
+hazard-queue = "hazard_queue.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["hazard_worker*"]
+include = ["hazard_worker*", "hazard_ops*", "hazard_queue*"]
 
 [tool.pytest.ini_options]
 pythonpath = [".", "../../evaluation"]

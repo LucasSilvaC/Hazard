@@ -1,6 +1,6 @@
 # Fase 4 — plano técnico
 
-**Status:** proposta para aprovação junto da [especificação](spec.md).
+**Aprovado para implementação local com a [especificação](spec.md).**
 
 ## Contratos e identidade
 

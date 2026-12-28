@@ -4,7 +4,7 @@
 
 Plataforma de apoio à análise de relatos de segurança operacional. O primeiro recorte é a aviação. A proposta é classificar relatos, extrair fatores com evidência textual, recuperar casos semelhantes e encaminhar resultados inconclusivos para revisão humana.
 
-O projeto tem o monorepo estruturado, um pipeline Python de preparação e avaliação dos dados ASRS e um [worker local de pesquisa](apps/ai-worker/README.md) com contratos, LangGraph e recuperação por embeddings. Web e API permanecem como módulos planejados. O estado de validação do motor está no [roadmap](docs/roadmap.md).
+O monorepo reúne um pipeline Python de preparação e avaliação dos dados ASRS, um motor de pesquisa com LangGraph e um fluxo local de importação e análise assíncrona via API Go e PostgreSQL. [Execução local da Fase 4](docs/phase-4/README.md) · [Roadmap](docs/roadmap.md)
 
 | Módulo planejado | O que o analista poderá fazer |
 | --- | --- |
@@ -38,6 +38,7 @@ Use o formato `tipo(escopo): assunto`, como `feat(item): subject`. O hook valida
 - [Benchmark real do motor e limitações](docs/phase-2/benchmark.md)
 - [Revisão independente da fase 2](docs/phase-2/review.md)
 - [Avaliações e FinOps locais da fase 3](docs/phase-3/README.md)
+- [API, fila PostgreSQL e integração local da Fase 4](docs/phase-4/README.md)
 
 ## Estrutura do monorepo
 

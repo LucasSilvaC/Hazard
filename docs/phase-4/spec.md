@@ -1,6 +1,6 @@
 # Fase 4 — API e fila
 
-**Status:** proposta para aprovação.
+**Aprovada para implementação local.**
 
 O operador local importa um relato ASRS, agenda a análise da versão importada e
 consulta o progresso até obter uma versão estável do resultado. API e worker

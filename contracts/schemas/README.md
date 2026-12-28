@@ -7,6 +7,7 @@ Os contratos executáveis ficam em `apps/ai-worker/hazard_worker/contracts.py`; 
 | [analysis-input.v1.json](analysis-input.v1.json) | Relato, grupo, versão e narrativa exata recebida pelo motor |
 | [analysis-proposal.v1.json](analysis-proposal.v1.json) | Saída candidata, ainda não publicada, produzida pelo cliente de inferência |
 | [analysis-result.v1.json](analysis-result.v1.json) | Resultado do motor, com execução, proveniência, tentativas e encaminhamento |
+| [analysis-job.v1.json](analysis-job.v1.json) | Envelope da fila com identidade do job, perfil e entrada v1 |
 
 `narrative_sha256` é o SHA-256 dos bytes UTF-8 exatos de `narrative`. Não há normalização Unicode, alteração de caixa, trim ou conversão de quebras de linha. O chamador fornece a versão da narrativa; o worker confere o hash recebido, mas não consulta um cadastro externo de versões. O resultado preserva `report_id`, `group_id`, `narrative_version` e hash sem duplicar a narrativa de origem.
 
@@ -22,7 +23,7 @@ Correspondência literal comprova existência do trecho, sem demonstrar sustenta
 
 O JSON Schema cobre forma, tipos, campos e taxonomia. As relações entre campos, o hash, a presença literal das citações, os limites dos offsets e as invariantes de publicação também exigem os validadores executáveis; validar apenas o JSON Schema não substitui essa etapa.
 
-Nesta versão local, `inference_config`, `retrieval`, `graph_config`, `attempts` e `errors` são objetos de metadados extensíveis. O produtor local e os validadores de lote/benchmark verificam a configuração e a trilha emitidas; o JSON Schema isoladamente não tipa todos os campos internos desses objetos. A integração futura com API/fila precisará fixar esses detalhes de consumo. Instâncias Pydantic recebidas também são revalidadas, inclusive campos aninhados alterados em memória.
+Nesta versão local, `inference_config`, `retrieval`, `graph_config`, `attempts` e `errors` são objetos de metadados extensíveis. O produtor local e os validadores de lote/benchmark verificam a configuração e a trilha emitidas. Instâncias Pydantic recebidas também são revalidadas, inclusive campos aninhados alterados em memória. A API serve o resultado completo como um documento versionado. [OpenAPI](../openapi/hazard.v1.json) · [Fila da Fase 4](../../docs/phase-4/README.md)
 
 Para regenerar na pasta `apps/ai-worker/`, após instalar o pacote:
 

@@ -41,7 +41,7 @@ A API cria o job. O worker reserva o job e atualiza o estado de execução e o r
 
 Docker Compose é a referência para desenvolvimento local. GitHub Actions entra na automação de integração e avaliações. Azure Container Apps é uma opção para estudo na fase de deploy. Kubernetes, mensageria dedicada, banco vetorial separado, Terraform e MLflow ficam para reconsideração quando houver uma necessidade demonstrada.
 
-Os contratos locais da fase 2 estão descritos abaixo. Contratos de jobs/REST, migrações e configuração de implantação seguem as próximas fases do [roadmap](../roadmap.md). As escolhas propostas desta página são rastreáveis pelo [índice de ADRs](../adr/README.md).
+A Fase 4 liga a API Go ao worker Python por meio da fila PostgreSQL. O backend registra a origem e a versão da narrativa e atribui o perfil do job. O worker reserva, executa e finaliza dentro da política persistida. O PostgreSQL condiciona a publicação à reserva vigente e mantém a versão do resultado. [Execução local da Fase 4](../phase-4/README.md) · [Índice de ADRs](../adr/README.md)
 
 ## Adaptador local da fase 2
 

@@ -1,5 +1,8 @@
 # Motor de IA do Hazard
 
+Para executar o worker como consumidor da fila PostgreSQL, consulte os
+[comandos da Fase 4](../../docs/phase-4/README.md).
+
 Worker Python de pesquisa com LangGraph. Classifica o **problema principal histórico** na taxonomia v0 e extrai circunstâncias relatadas com trechos verificáveis. Não avalia causa raiz, severidade ou risco operacional. A validação literal não avalia sustentação semântica e não equivale a revisão humana.
 
 ## Instalação local

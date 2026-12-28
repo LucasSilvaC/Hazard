@@ -2,7 +2,7 @@
 
 **Fase 3 entregue e encerrada para aprendizado em 28/12/2026**, por decisão do usuário.
 O [registro de fechamento](phase-3/completion.md) reúne as entregas e as limitações
-do piloto. A próxima entrega do roadmap é a Fase 4, API e fila.
+do piloto. O fluxo da Fase 4 está disponível para [execução local](phase-4/README.md).
 
 As fases começam pela base de dados e pela avaliação do motor. Os critérios abaixo descrevem a evidência esperada de cada entrega.
 
@@ -81,3 +81,12 @@ calibração seguem como pendências de pesquisa. O
 A integração durável do ledger/cache entre workers pertence à fase 4. LiteLLM e
 Langfuse permanecem propostas: sua adoção precisa de decisão explícita, e não é
 requisito nominal do critério de saída atual da fase 3.
+
+## Fase 4 — API e fila demonstradas localmente
+
+A API Go importou e agendou relatos idempotentemente. A integração em
+PostgreSQL demonstrou reserva concorrente, retomada com limite de tentativas,
+rejeição de finalização vencida e consulta por versão. Os testes também
+verificaram cache compartilhado e a reserva de custo retida quando uma queda
+deixou o consumo indeterminado. A inferência da validação usou um provedor
+determinístico. [Registro de execução](phase-4/execution.md)

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hazard:analysis-job.v1",
+  "title": "AnalysisJob",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "job_id",
+    "profile_id",
+    "input"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "analysis-job.v1"
+    },
+    "job_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "input": {
+      "$ref": "urn:hazard:analysis-input.v1"
+    }
+  }
+}
