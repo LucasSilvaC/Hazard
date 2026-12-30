@@ -1,0 +1,183 @@
+name: Hazard CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hazard-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: 'true'
+  PYTHONUTF8: '1'
+  PYTHONHASHSEED: '0'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+
+jobs:
+  python:
+    name: Python and offline evaluations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: apps/ai-worker/requirements*.txt
+      - name: Install locked dependencies
+        run: |
+          python -m pip install -r apps/ai-worker/requirements.lock.txt -r apps/ai-worker/requirements-queue.lock.txt
+          python -m pip install --no-deps -e apps/ai-worker
+          python -m pip check
+      - name: Lint Python with the worker rule set
+        run: python -m ruff check --config apps/ai-worker/pyproject.toml apps/ai-worker evaluation tests/ci infra/presentation
+      - name: Run worker and evaluation regression suites
+        run: python -m pytest -c apps/ai-worker/pyproject.toml apps/ai-worker/tests evaluation/tests tests/ci -q --junitxml=artifacts/python.xml
+      - name: Evaluate synthetic release scenarios
+        run: python -m hazard_ops.release --output artifacts/synthetic-release
+      - name: Preserve evaluation evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: phase6-evaluations-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14
+
+  api:
+    name: Go API
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version-file: apps/api/go.mod
+          cache-dependency-path: apps/api/go.sum
+      - run: go vet ./...
+      - run: go test -count=1 ./...
+      - run: go build -o artifacts/hazard-api .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: phase6-api-${{ github.sha }}
+          path: apps/api/artifacts/hazard-api
+          if-no-files-found: error
+          retention-days: 14
+
+  web:
+    name: Angular
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run test:ci
+      - run: npm run build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: phase6-web-${{ github.sha }}
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  integration:
+    name: PostgreSQL API and worker integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: hazard_ci
+          POSTGRES_USER: hazard_ci
+          POSTGRES_PASSWORD: hazard_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hazard_ci -d hazard_ci"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      HAZARD_TEST_DATABASE_URL: postgresql://hazard_ci:hazard_ci@127.0.0.1:5432/hazard_ci
+      HAZARD_TEST_ASRS_DEVELOPMENT: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version-file: apps/api/go.mod
+          cache-dependency-path: apps/api/go.sum
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: apps/ai-worker/requirements*.txt
+      - name: Install locked integration dependencies
+        run: |
+          python -m pip install -r apps/ai-worker/requirements.lock.txt -r apps/ai-worker/requirements-queue.lock.txt
+          python -m pip install --no-deps -e apps/ai-worker
+          python -m pip check
+      - name: Run disposable database integration suites
+        run: python -m pytest tests/integration -q -k 'not imports_a_prepared_asrs_development_report' --junitxml=artifacts/integration.xml
+      - name: Preserve integration results
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: phase6-integration-${{ github.sha }}
+          path: artifacts/integration.xml
+          if-no-files-found: error
+          retention-days: 14
+
+  demo-release:
+    name: Demo release gate
+    if: ${{ always() }}
+    needs: [python, api, web, integration]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every verification job to succeed
+        env:
+          JOB_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          jobs = json.loads(os.environ["JOB_RESULTS"])
+          required = {"python", "api", "web", "integration"}
+          passed = set(jobs) == required and all(job["result"] == "success" for job in jobs.values())
+          lines = ["## Synthetic demo release", ""]
+          lines.extend(f"- {name}: {job['result']}" for name, job in sorted(jobs.items()))
+          lines.extend(["", "Decision: " + ("pass" if passed else "block"), "Operational approval: false", ""])
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as stream:
+              stream.write("\n".join(lines))
+          sys.exit(0 if passed else 1)
+          PY
