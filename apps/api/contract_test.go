@@ -112,6 +112,21 @@ func TestParseListenAddressRequiresLoopbackIP(t *testing.T) {
 	if _, err := parseListenAddress("127.0.0.1:8080"); err != nil {
 		t.Fatalf("parseListenAddress() error = %v", err)
 	}
+	if _, err := parseListenAddress("[::1]:8080"); err != nil {
+		t.Fatalf("parseListenAddress() rejected IPv6 loopback: %v", err)
+	}
+}
+
+func TestConfiguredAddressDefaultsAndValidatesPort(t *testing.T) {
+	address, err := configuredAddress("")
+	if err != nil || address != "127.0.0.1:8080" {
+		t.Fatalf("configuredAddress(\"\") = (%q, %v), want (\"127.0.0.1:8080\", nil)", address, err)
+	}
+	for _, invalid := range []string{"0.0.0.0:8080", "127.0.0.1:0", "127.0.0.1:65536", "127.0.0.1:abc"} {
+		if _, err := configuredAddress(invalid); err == nil {
+			t.Fatalf("configuredAddress(%q) accepted invalid address", invalid)
+		}
+	}
 }
 
 func TestSurrogateValidationRejectsUnpairedEscapesAndAcceptsValidPairs(t *testing.T) {
@@ -119,7 +134,16 @@ func TestSurrogateValidationRejectsUnpairedEscapesAndAcceptsValidPairs(t *testin
 		name    string
 		body    string
 		invalid bool
-	}{{"unpaired high", `{"text":"\ud800"}`, true}, {"unpaired low", `{"text":"\udc00"}`, true}, {"pair", `{"text":"\ud83d\ude80"}`, false}, {"escaped slash", `{"text":"\\ud800"}`, false}} {
+	}{
+		{"unpaired high", `{"text":"\ud800"}`, true},
+		{"unpaired low", `{"text":"\udc00"}`, true},
+		{"truncated escape", `{"text":"\ud8"}`, true},
+		{"high followed by plain char", `{"text":"\ud800a"}`, true},
+		{"high followed by non-low escape", `{"text":"\ud800\u0041"}`, true},
+		{"pair", `{"text":"\ud83d\ude80"}`, false},
+		{"plain unicode escape", `{"text":"\u0041"}`, false},
+		{"escaped slash", `{"text":"\\ud800"}`, false},
+	} {
 		t.Run(scenario.name, func(t *testing.T) {
 			if got := hasInvalidSurrogateEscape([]byte(scenario.body)); got != scenario.invalid {
 				t.Fatalf("hasInvalidSurrogateEscape() = %v, want %v", got, scenario.invalid)

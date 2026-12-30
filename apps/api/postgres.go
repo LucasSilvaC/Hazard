@@ -8,8 +8,88 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
+const (
+	insertReportSQL = `
+		INSERT INTO reports (report_id, acn)
+		VALUES ($1, $2)
+		ON CONFLICT DO NOTHING`
+
+	lockReportACNSQL = `
+		SELECT acn
+		FROM reports
+		WHERE report_id = $1
+		FOR UPDATE`
+
+	selectNarrativeSQL = `
+		SELECT report_id, narrative_version, source_revision, group_id, narrative_sha256, narrative
+		FROM narratives
+		WHERE report_id = $1 AND narrative_version = $2`
+
+	insertNarrativeSQL = `
+		INSERT INTO narratives (
+			report_id, narrative_version, source_revision, group_id, narrative_sha256, narrative
+		)
+		VALUES ($1, $2, $3, $4, $5, $6)`
+
+	selectProfileMaxAttemptsSQL = `
+		SELECT p.max_attempts
+		FROM narratives n
+		JOIN analysis_profiles p ON p.profile_id = $3
+		WHERE n.report_id = $1 AND n.narrative_version = $2`
+
+	insertJobSQL = `
+		INSERT INTO jobs (report_id, narrative_version, profile_id)
+		VALUES ($1, $2, $3)
+		ON CONFLICT (report_id, narrative_version, profile_id) DO NOTHING
+		RETURNING
+			job_id::text, report_id, narrative_version, profile_id, state,
+			attempt_count, created_at, updated_at, available_at,
+			lease_expires_at, last_error, analysis_version::text`
+
+	selectJobByKeySQL = `
+		SELECT
+			job_id::text, report_id, narrative_version, profile_id, state,
+			attempt_count, created_at, updated_at, available_at,
+			lease_expires_at, last_error, analysis_version::text
+		FROM jobs
+		WHERE report_id = $1 AND narrative_version = $2 AND profile_id = $3`
+
+	selectJobByIDSQL = `
+		SELECT
+			j.job_id::text, j.report_id, j.narrative_version, j.profile_id, j.state,
+			j.attempt_count, j.created_at, j.updated_at, j.available_at,
+			j.lease_expires_at, j.last_error, j.analysis_version::text, p.max_attempts
+		FROM jobs j
+		JOIN analysis_profiles p ON p.profile_id = j.profile_id
+		WHERE j.job_id = $1::uuid`
+
+	selectPublishedAnalysisSQL = `
+		SELECT a.job_id::text, a.analysis_version::text, a.result::text
+		FROM analyses a
+		JOIN jobs j ON j.job_id = a.job_id
+		WHERE j.report_id = $1
+		  AND a.analysis_version = $2::uuid
+		  AND j.analysis_version = a.analysis_version
+		  AND j.state = 'succeeded'`
+)
+
 type postgresStore struct {
 	pool *pgxpool.Pool
+}
+
+type storedNarrative struct {
+	version        narrativeVersion
+	sourceRevision string
+	groupID        string
+	narrative      string
+}
+
+func (stored storedNarrative) matches(request importRequest) bool {
+	input := request.Input
+	return stored.sourceRevision == request.SourceRevision &&
+		stored.groupID == input.GroupID &&
+		stored.version.NarrativeSHA256 == input.NarrativeSHA256 &&
+		stored.narrative == input.Narrative
 }
 
 func newPostgresStore(ctx context.Context, databaseURL string) (*postgresStore, error) {
@@ -33,50 +113,35 @@ func (s *postgresStore) Ping(ctx context.Context) error {
 }
 
 func (s *postgresStore) Import(ctx context.Context, request importRequest) (narrativeVersion, bool, error) {
-	input := request.Input
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
 		return narrativeVersion{}, false, err
 	}
 	defer tx.Rollback(ctx)
-	if _, err := tx.Exec(ctx, `INSERT INTO reports (report_id, acn) VALUES ($1, $2) ON CONFLICT DO NOTHING`, input.ReportID, request.ACN); err != nil {
+
+	if err := ensureReportBinding(ctx, tx, request.Input.ReportID, request.ACN); err != nil {
 		return narrativeVersion{}, false, err
 	}
-	var acn string
-	err = tx.QueryRow(ctx, `SELECT acn FROM reports WHERE report_id = $1 FOR UPDATE`, input.ReportID).Scan(&acn)
-	if errors.Is(err, pgx.ErrNoRows) {
-		return narrativeVersion{}, false, ErrConflict
-	}
+	existing, found, err := findNarrative(ctx, tx, request.Input.ReportID, request.Input.NarrativeVersion)
 	if err != nil {
 		return narrativeVersion{}, false, err
 	}
-	if acn != request.ACN {
-		return narrativeVersion{}, false, ErrConflict
-	}
-	var stored narrativeVersion
-	var sourceRevision string
-	var groupID string
-	var narrative string
-	err = tx.QueryRow(ctx, `SELECT report_id, narrative_version, source_revision, group_id, narrative_sha256, narrative FROM narratives WHERE report_id = $1 AND narrative_version = $2`, input.ReportID, input.NarrativeVersion).Scan(&stored.ReportID, &stored.NarrativeVersion, &sourceRevision, &groupID, &stored.NarrativeSHA256, &narrative)
-	if err == nil {
-		if sourceRevision != request.SourceRevision || groupID != input.GroupID || stored.NarrativeSHA256 != input.NarrativeSHA256 || narrative != input.Narrative {
+	if found {
+		if !existing.matches(request) {
 			return narrativeVersion{}, false, ErrConflict
 		}
 		if err := tx.Commit(ctx); err != nil {
 			return narrativeVersion{}, false, err
 		}
-		return stored, false, nil
+		return existing.version, false, nil
 	}
-	if !errors.Is(err, pgx.ErrNoRows) {
-		return narrativeVersion{}, false, err
-	}
-	if _, err := tx.Exec(ctx, `INSERT INTO narratives (report_id, narrative_version, source_revision, group_id, narrative_sha256, narrative) VALUES ($1, $2, $3, $4, $5, $6)`, input.ReportID, input.NarrativeVersion, request.SourceRevision, input.GroupID, input.NarrativeSHA256, input.Narrative); err != nil {
+	if err := insertNarrative(ctx, tx, request); err != nil {
 		return narrativeVersion{}, false, err
 	}
 	if err := tx.Commit(ctx); err != nil {
 		return narrativeVersion{}, false, err
 	}
-	return narrativeVersion{ReportID: input.ReportID, NarrativeVersion: input.NarrativeVersion, NarrativeSHA256: input.NarrativeSHA256}, true, nil
+	return narrativeVersionFromImport(request), true, nil
 }
 
 func (s *postgresStore) Schedule(ctx context.Context, reportID string, request scheduleRequest) (job, bool, error) {
@@ -85,20 +150,12 @@ func (s *postgresStore) Schedule(ctx context.Context, reportID string, request s
 		return job{}, false, err
 	}
 	defer tx.Rollback(ctx)
-	var maxAttempts int
-	err = tx.QueryRow(ctx, `SELECT p.max_attempts FROM narratives n JOIN analysis_profiles p ON p.profile_id = $3 WHERE n.report_id = $1 AND n.narrative_version = $2`, reportID, request.NarrativeVersion, request.ProfileID).Scan(&maxAttempts)
-	if errors.Is(err, pgx.ErrNoRows) {
-		return job{}, false, ErrNotFound
-	}
+
+	maxAttempts, err := lookupProfileMaxAttempts(ctx, tx, reportID, request)
 	if err != nil {
 		return job{}, false, err
 	}
-	var result job
-	err = scanJobRecord(tx.QueryRow(ctx, `INSERT INTO jobs (report_id, narrative_version, profile_id) VALUES ($1, $2, $3) ON CONFLICT (report_id, narrative_version, profile_id) DO NOTHING RETURNING job_id::text, report_id, narrative_version, profile_id, state, attempt_count, created_at, updated_at, available_at, lease_expires_at, last_error, analysis_version::text`, reportID, request.NarrativeVersion, request.ProfileID), &result)
-	created := err == nil
-	if errors.Is(err, pgx.ErrNoRows) {
-		err = scanJobRecord(tx.QueryRow(ctx, `SELECT job_id::text, report_id, narrative_version, profile_id, state, attempt_count, created_at, updated_at, available_at, lease_expires_at, last_error, analysis_version::text FROM jobs WHERE report_id = $1 AND narrative_version = $2 AND profile_id = $3`, reportID, request.NarrativeVersion, request.ProfileID), &result)
-	}
+	result, created, err := upsertJob(ctx, tx, reportID, request)
 	if err != nil {
 		return job{}, false, err
 	}
@@ -111,7 +168,7 @@ func (s *postgresStore) Schedule(ctx context.Context, reportID string, request s
 
 func (s *postgresStore) GetJob(ctx context.Context, jobID string) (job, error) {
 	var result job
-	err := scanJob(s.pool.QueryRow(ctx, `SELECT j.job_id::text, j.report_id, j.narrative_version, j.profile_id, j.state, j.attempt_count, j.created_at, j.updated_at, j.available_at, j.lease_expires_at, j.last_error, j.analysis_version::text, p.max_attempts FROM jobs j JOIN analysis_profiles p ON p.profile_id = j.profile_id WHERE j.job_id = $1::uuid`, jobID), &result)
+	err := scanJob(s.pool.QueryRow(ctx, selectJobByIDSQL, jobID), &result)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return job{}, ErrNotFound
 	}
@@ -120,17 +177,120 @@ func (s *postgresStore) GetJob(ctx context.Context, jobID string) (job, error) {
 
 func (s *postgresStore) GetAnalysis(ctx context.Context, reportID string, analysisVersion string) (publishedAnalysis, error) {
 	var result publishedAnalysis
-	err := s.pool.QueryRow(ctx, `SELECT a.job_id::text, a.analysis_version::text, a.result::text FROM analyses a JOIN jobs j ON j.job_id = a.job_id WHERE j.report_id = $1 AND a.analysis_version = $2::uuid AND j.analysis_version = a.analysis_version AND j.state = 'succeeded'`, reportID, analysisVersion).Scan(&result.JobID, &result.AnalysisVersion, &result.Result)
+	err := s.pool.QueryRow(ctx, selectPublishedAnalysisSQL, reportID, analysisVersion).Scan(
+		&result.JobID,
+		&result.AnalysisVersion,
+		&result.Result,
+	)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return publishedAnalysis{}, ErrNotFound
 	}
 	return result, err
 }
 
+func ensureReportBinding(ctx context.Context, tx pgx.Tx, reportID string, acn string) error {
+	if _, err := tx.Exec(ctx, insertReportSQL, reportID, acn); err != nil {
+		return err
+	}
+	var storedACN string
+	err := tx.QueryRow(ctx, lockReportACNSQL, reportID).Scan(&storedACN)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return ErrConflict
+	}
+	if err != nil {
+		return err
+	}
+	if storedACN != acn {
+		return ErrConflict
+	}
+	return nil
+}
+
+func findNarrative(ctx context.Context, tx pgx.Tx, reportID string, version string) (storedNarrative, bool, error) {
+	var stored storedNarrative
+	err := tx.QueryRow(ctx, selectNarrativeSQL, reportID, version).Scan(
+		&stored.version.ReportID,
+		&stored.version.NarrativeVersion,
+		&stored.sourceRevision,
+		&stored.groupID,
+		&stored.version.NarrativeSHA256,
+		&stored.narrative,
+	)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return storedNarrative{}, false, nil
+	}
+	if err != nil {
+		return storedNarrative{}, false, err
+	}
+	return stored, true, nil
+}
+
+func insertNarrative(ctx context.Context, tx pgx.Tx, request importRequest) error {
+	input := request.Input
+	_, err := tx.Exec(
+		ctx,
+		insertNarrativeSQL,
+		input.ReportID,
+		input.NarrativeVersion,
+		request.SourceRevision,
+		input.GroupID,
+		input.NarrativeSHA256,
+		input.Narrative,
+	)
+	return err
+}
+
+func narrativeVersionFromImport(request importRequest) narrativeVersion {
+	return narrativeVersion{
+		ReportID:         request.Input.ReportID,
+		NarrativeVersion: request.Input.NarrativeVersion,
+		NarrativeSHA256:  request.Input.NarrativeSHA256,
+	}
+}
+
+func lookupProfileMaxAttempts(ctx context.Context, tx pgx.Tx, reportID string, request scheduleRequest) (int, error) {
+	var maxAttempts int
+	err := tx.QueryRow(ctx, selectProfileMaxAttemptsSQL, reportID, request.NarrativeVersion, request.ProfileID).Scan(&maxAttempts)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return 0, ErrNotFound
+	}
+	return maxAttempts, err
+}
+
+func upsertJob(ctx context.Context, tx pgx.Tx, reportID string, request scheduleRequest) (job, bool, error) {
+	var result job
+	err := scanJobRecord(tx.QueryRow(ctx, insertJobSQL, reportID, request.NarrativeVersion, request.ProfileID), &result)
+	if err == nil {
+		return result, true, nil
+	}
+	if !errors.Is(err, pgx.ErrNoRows) {
+		return job{}, false, err
+	}
+	err = scanJobRecord(tx.QueryRow(ctx, selectJobByKeySQL, reportID, request.NarrativeVersion, request.ProfileID), &result)
+	return result, false, err
+}
+
+func jobScanFields(result *job) []any {
+	return []any{
+		&result.JobID,
+		&result.ReportID,
+		&result.NarrativeVersion,
+		&result.ProfileID,
+		&result.State,
+		&result.AttemptCount,
+		&result.CreatedAt,
+		&result.UpdatedAt,
+		&result.AvailableAt,
+		&result.LeaseExpiresAt,
+		&result.LastError,
+		&result.AnalysisVersion,
+	}
+}
+
 func scanJob(row pgx.Row, result *job) error {
-	return row.Scan(&result.JobID, &result.ReportID, &result.NarrativeVersion, &result.ProfileID, &result.State, &result.AttemptCount, &result.CreatedAt, &result.UpdatedAt, &result.AvailableAt, &result.LeaseExpiresAt, &result.LastError, &result.AnalysisVersion, &result.MaxAttempts)
+	return row.Scan(append(jobScanFields(result), &result.MaxAttempts)...)
 }
 
 func scanJobRecord(row pgx.Row, result *job) error {
-	return row.Scan(&result.JobID, &result.ReportID, &result.NarrativeVersion, &result.ProfileID, &result.State, &result.AttemptCount, &result.CreatedAt, &result.UpdatedAt, &result.AvailableAt, &result.LeaseExpiresAt, &result.LastError, &result.AnalysisVersion)
+	return row.Scan(jobScanFields(result)...)
 }
