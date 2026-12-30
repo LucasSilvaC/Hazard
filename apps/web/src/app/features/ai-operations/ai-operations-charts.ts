@@ -1,0 +1,85 @@
+import type { EChartsCoreOption } from 'echarts/core';
+import { ATTEMPT_OUTCOMES, JobReliability, ProfileBudgetSummary } from '../../core/contracts';
+import { attemptOutcomeLabel } from '../../shared/ui/formatters';
+
+export function buildBudgetChart(budgets: readonly ProfileBudgetSummary[]): EChartsCoreOption {
+  const percent = (amount: number, limit: number): number =>
+    limit > 0 ? (amount / limit) * 100 : 0;
+  return {
+    tooltip: {
+      trigger: 'axis',
+      renderMode: 'richText',
+      valueFormatter: (amount: unknown) =>
+        typeof amount === 'number' ? `${amount.toFixed(2)}%` : '—',
+    },
+    legend: { bottom: 0 },
+    grid: { top: 12, right: 24, bottom: 64, left: 12, containLabel: true },
+    xAxis: { type: 'value', name: '% do limite', min: 0, axisLabel: { formatter: '{value}%' } },
+    yAxis: {
+      type: 'category',
+      data: budgets.map((budget) => budget.profile_id),
+      axisLabel: { width: 140, overflow: 'truncate' },
+    },
+    series: [
+      {
+        type: 'bar',
+        name: 'Gasto realizado',
+        stack: 'budget',
+        color: '#7c42e6',
+        data: budgets.map((budget) => percent(budget.spent, budget.budget_limit)),
+      },
+      {
+        type: 'bar',
+        name: 'Saldo retido',
+        stack: 'budget',
+        color: '#f59e0b',
+        data: budgets.map((budget) => percent(budget.held, budget.budget_limit)),
+      },
+      {
+        type: 'bar',
+        name: 'Saldo disponível',
+        stack: 'budget',
+        color: '#cbd5e1',
+        data: budgets.map((budget) => percent(budget.remaining, budget.budget_limit)),
+      },
+    ],
+  };
+}
+
+export function buildReliabilityChart(reliability: JobReliability): EChartsCoreOption {
+  const states = reliability.states;
+  return {
+    tooltip: { trigger: 'item', renderMode: 'richText' },
+    legend: { bottom: 0, type: 'scroll' },
+    series: [
+      {
+        name: 'Estados de jobs',
+        type: 'pie',
+        radius: ['28%', '46%'],
+        center: ['25%', '42%'],
+        stillShowZeroSum: false,
+        showEmptyCircle: false,
+        label: { show: false },
+        data: [
+          { name: 'Na fila', value: states.queued, itemStyle: { color: '#0284c7' } },
+          { name: 'Em execução', value: states.running, itemStyle: { color: '#7c42e6' } },
+          { name: 'Jobs concluídos', value: states.succeeded, itemStyle: { color: '#10b981' } },
+          { name: 'Jobs falhos', value: states.failed, itemStyle: { color: '#e11d48' } },
+        ],
+      },
+      {
+        name: 'Desfechos de tentativas',
+        type: 'pie',
+        radius: ['28%', '46%'],
+        center: ['75%', '42%'],
+        stillShowZeroSum: false,
+        showEmptyCircle: false,
+        label: { show: false },
+        data: ATTEMPT_OUTCOMES.map((outcome) => ({
+          name: attemptOutcomeLabel(outcome),
+          value: reliability.outcomes[outcome],
+        })),
+      },
+    ],
+  };
+}
