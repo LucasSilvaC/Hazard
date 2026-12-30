@@ -1,0 +1,891 @@
+{
+  "analysis_protocol_sha256": "824eb533dbc1cb573a601660bbff153472cd59fabe2ce5956a013ee3de880505",
+  "analysis_source_sha256": "84fa0ae3b88c5edcd994db578909932992abfd6738493dd67d803ba419255248",
+  "arms": {
+    "budget_local": {
+      "cost": {
+        "blocked_calls": 0,
+        "cache_hits": 0,
+        "cost_per_accepted": null,
+        "cost_per_structurally_completed": "0",
+        "currency": "USD",
+        "inference_attempts": 481,
+        "known_subtotal": "0",
+        "rate_card": {
+          "currency": "USD",
+          "input_per_million": "0",
+          "output_per_million": "0",
+          "version": "ollama-loopback-api-20261227.v1"
+        },
+        "schema_version": "hazard-cost-estimate.v1",
+        "scope": "Subtotal prices only attempts with complete token counts, including observed failures; total requires every call known. Excludes embedding, hardware, energy and invoice reconciliation",
+        "telemetry_sha256": "55c6405c61c758487b97d275bf6e953231707d25b1ae45bb51b2ecb095585aab",
+        "total_estimate": "0",
+        "unknown_attempts": 0
+      },
+      "evaluation": {
+        "classes": [
+          "Human Factors",
+          "Aircraft",
+          "Procedure",
+          "Company Policy",
+          "Documentation",
+          "Parts and Tools",
+          "Other Operations"
+        ],
+        "cohort_sha256": "72ec2e32f46b0819ef5fc3cf31e906c808c231f7c0b7ef85df081e7572ca7273",
+        "configuration_sha256": "b19c75e5b22b3392c8b0a7ad5c4a956baf32fc0da57d48f3a36367645adcc97c",
+        "coverage": 0.05502392344497608,
+        "evidence_semantics": "not_assessed",
+        "expected": 418,
+        "factors": {
+          "status": "not_assessed"
+        },
+        "metrics": {
+          "accuracy": 0.01674641148325359,
+          "confusion_columns": [
+            "Human Factors",
+            "Aircraft",
+            "Procedure",
+            "Company Policy",
+            "Documentation",
+            "Parts and Tools",
+            "Other Operations",
+            "__abstain__"
+          ],
+          "confusion_matrix": [
+            [
+              4,
+              1,
+              0,
+              0,
+              3,
+              1,
+              0,
+              134
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              1,
+              0,
+              80
+            ],
+            [
+              5,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              92
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              26
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              35
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              22
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              6
+            ]
+          ],
+          "macro_f1": 0.01694495980210266,
+          "per_class": {
+            "Aircraft": {
+              "f1": 0.06666666666666667,
+              "precision": 0.5,
+              "recall": 0.03571428571428571,
+              "support": 84
+            },
+            "Company Policy": {
+              "f1": 0.0,
+              "precision": 0,
+              "recall": 0.0,
+              "support": 27
+            },
+            "Documentation": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 37
+            },
+            "Human Factors": {
+              "f1": 0.05194805194805195,
+              "precision": 0.36363636363636365,
+              "recall": 0.027972027972027972,
+              "support": 143
+            },
+            "Other Operations": {
+              "f1": 0.0,
+              "precision": 0,
+              "recall": 0.0,
+              "support": 6
+            },
+            "Parts and Tools": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 22
+            },
+            "Procedure": {
+              "f1": 0.0,
+              "precision": 0,
+              "recall": 0.0,
+              "support": 99
+            }
+          }
+        },
+        "retrieval": {
+          "status": "not_assessed"
+        },
+        "schema_version": "phase-3-evaluation.v1",
+        "status": "partial",
+        "status_counts": {
+          "completed": 23,
+          "missing": 42,
+          "review_required": 353,
+          "technical_failure": 0
+        },
+        "submitted": 376
+      },
+      "literal_evidence": {
+        "published_analyses": 23,
+        "status": "revalidated"
+      },
+      "macro_f1_delta_vs_baseline": -0.29212532153222803,
+      "publication": {
+        "completed": 23,
+        "conditional_error": 0.6956521739130435,
+        "correct": 7
+      },
+      "retrieval_integrity": {
+        "cases_checked": 1128,
+        "development_only": true,
+        "query_group_and_duplicate_exclusions": true
+      },
+      "telemetry": {
+        "calls": {
+          "correct": 105,
+          "finalize": 376,
+          "infer": 481,
+          "retrieve": 376,
+          "validate": 481
+        },
+        "inference_attempts_with_unknown_usage": 0,
+        "latency": {
+          "observations": 857,
+          "p50_seconds": 29.254253300023265,
+          "p95_seconds": 71.07595584008376,
+          "sum_seconds": 23369.9306792008
+        },
+        "scope": "Measured graph operation boundaries; excludes unmeasured orchestration and embedding token use",
+        "usage": {
+          "input_tokens": 1032522,
+          "output_tokens": 152380
+        }
+      }
+    },
+    "fixed_v3": {
+      "cost": {
+        "blocked_calls": 0,
+        "cache_hits": 0,
+        "cost_per_accepted": null,
+        "cost_per_structurally_completed": "0",
+        "currency": "USD",
+        "inference_attempts": 522,
+        "known_subtotal": "0",
+        "rate_card": {
+          "currency": "USD",
+          "input_per_million": "0",
+          "output_per_million": "0",
+          "version": "ollama-loopback-api-20261227.v1"
+        },
+        "schema_version": "hazard-cost-estimate.v1",
+        "scope": "Subtotal prices only attempts with complete token counts, including observed failures; total requires every call known. Excludes embedding, hardware, energy and invoice reconciliation",
+        "telemetry_sha256": "ba48a14920146f7b85b2fcdfaad93ad1f3eebdd04a33c838d6a5c754cf1e8288",
+        "total_estimate": "0",
+        "unknown_attempts": 0
+      },
+      "evaluation": {
+        "classes": [
+          "Human Factors",
+          "Aircraft",
+          "Procedure",
+          "Company Policy",
+          "Documentation",
+          "Parts and Tools",
+          "Other Operations"
+        ],
+        "cohort_sha256": "72ec2e32f46b0819ef5fc3cf31e906c808c231f7c0b7ef85df081e7572ca7273",
+        "configuration_sha256": "8deaa4c581f5c9d19b7709083b59269d421ae6b3936dbabbc618952cb3e58e3f",
+        "coverage": 0.0430622009569378,
+        "evidence_semantics": "not_assessed",
+        "expected": 418,
+        "factors": {
+          "status": "not_assessed"
+        },
+        "metrics": {
+          "accuracy": 0.01674641148325359,
+          "confusion_columns": [
+            "Human Factors",
+            "Aircraft",
+            "Procedure",
+            "Company Policy",
+            "Documentation",
+            "Parts and Tools",
+            "Other Operations",
+            "__abstain__"
+          ],
+          "confusion_matrix": [
+            [
+              4,
+              1,
+              1,
+              0,
+              2,
+              1,
+              0,
+              134
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              1,
+              0,
+              80
+            ],
+            [
+              2,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              95
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              27
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              36
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              22
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              6
+            ]
+          ],
+          "macro_f1": 0.017193991690635985,
+          "per_class": {
+            "Aircraft": {
+              "f1": 0.06666666666666667,
+              "precision": 0.5,
+              "recall": 0.03571428571428571,
+              "support": 84
+            },
+            "Company Policy": {
+              "f1": 0.0,
+              "precision": 0,
+              "recall": 0.0,
+              "support": 27
+            },
+            "Documentation": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 37
+            },
+            "Human Factors": {
+              "f1": 0.053691275167785234,
+              "precision": 0.6666666666666666,
+              "recall": 0.027972027972027972,
+              "support": 143
+            },
+            "Other Operations": {
+              "f1": 0.0,
+              "precision": 0,
+              "recall": 0.0,
+              "support": 6
+            },
+            "Parts and Tools": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 22
+            },
+            "Procedure": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 99
+            }
+          }
+        },
+        "retrieval": {
+          "status": "not_assessed"
+        },
+        "schema_version": "phase-3-evaluation.v1",
+        "status": "complete",
+        "status_counts": {
+          "completed": 18,
+          "missing": 0,
+          "review_required": 400,
+          "technical_failure": 0
+        },
+        "submitted": 418
+      },
+      "literal_evidence": {
+        "published_analyses": 18,
+        "status": "revalidated"
+      },
+      "macro_f1_delta_vs_baseline": -0.2918762896436947,
+      "publication": {
+        "completed": 18,
+        "conditional_error": 0.6111111111111112,
+        "correct": 7
+      },
+      "retrieval_integrity": {
+        "cases_checked": 1254,
+        "development_only": true,
+        "query_group_and_duplicate_exclusions": true
+      },
+      "telemetry": {
+        "calls": {
+          "correct": 104,
+          "finalize": 418,
+          "infer": 522,
+          "retrieve": 418,
+          "validate": 522
+        },
+        "inference_attempts_with_unknown_usage": 0,
+        "latency": {
+          "observations": 940,
+          "p50_seconds": 14.803956599964295,
+          "p95_seconds": 44.92605739998397,
+          "sum_seconds": 14596.165424898965
+        },
+        "scope": "Measured graph operation boundaries; excludes unmeasured orchestration and embedding token use",
+        "usage": {
+          "input_tokens": 1114257,
+          "output_tokens": 165781
+        }
+      }
+    },
+    "single_call": {
+      "cost": {
+        "blocked_calls": 0,
+        "cache_hits": 0,
+        "cost_per_accepted": null,
+        "cost_per_structurally_completed": "0",
+        "currency": "USD",
+        "inference_attempts": 418,
+        "known_subtotal": "0",
+        "rate_card": {
+          "currency": "USD",
+          "input_per_million": "0",
+          "output_per_million": "0",
+          "version": "ollama-loopback-api-20261227.v1"
+        },
+        "schema_version": "hazard-cost-estimate.v1",
+        "scope": "Subtotal prices only attempts with complete token counts, including observed failures; total requires every call known. Excludes embedding, hardware, energy and invoice reconciliation",
+        "telemetry_sha256": "86a4b445346e6b23a0ab3013f26d1e3cd16e15b0184c3613aaf2c6ea928eb6c4",
+        "total_estimate": "0",
+        "unknown_attempts": 0
+      },
+      "evaluation": {
+        "classes": [
+          "Human Factors",
+          "Aircraft",
+          "Procedure",
+          "Company Policy",
+          "Documentation",
+          "Parts and Tools",
+          "Other Operations"
+        ],
+        "cohort_sha256": "72ec2e32f46b0819ef5fc3cf31e906c808c231f7c0b7ef85df081e7572ca7273",
+        "configuration_sha256": "528befd04af7c9c58ce9ee3d2b45ccf86c9414888344f68d013f8c9562c827f7",
+        "coverage": 0.05741626794258373,
+        "evidence_semantics": "not_assessed",
+        "expected": 418,
+        "factors": {
+          "status": "not_assessed"
+        },
+        "metrics": {
+          "accuracy": 0.014354066985645933,
+          "confusion_columns": [
+            "Human Factors",
+            "Aircraft",
+            "Procedure",
+            "Company Policy",
+            "Documentation",
+            "Parts and Tools",
+            "Other Operations",
+            "__abstain__"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              4,
+              1,
+              0,
+              1,
+              2,
+              0,
+              134
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              2,
+              0,
+              77
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              2,
+              1,
+              0,
+              93
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              27
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              36
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              21
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              6
+            ]
+          ],
+          "macro_f1": 0.01671166748486336,
+          "per_class": {
+            "Aircraft": {
+              "f1": 0.10309278350515463,
+              "precision": 0.38461538461538464,
+              "recall": 0.05952380952380952,
+              "support": 84
+            },
+            "Company Policy": {
+              "f1": 0.0,
+              "precision": 0,
+              "recall": 0.0,
+              "support": 27
+            },
+            "Documentation": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 37
+            },
+            "Human Factors": {
+              "f1": 0.013888888888888888,
+              "precision": 1.0,
+              "recall": 0.006993006993006993,
+              "support": 143
+            },
+            "Other Operations": {
+              "f1": 0.0,
+              "precision": 0,
+              "recall": 0.0,
+              "support": 6
+            },
+            "Parts and Tools": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 22
+            },
+            "Procedure": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 99
+            }
+          }
+        },
+        "retrieval": {
+          "status": "not_assessed"
+        },
+        "schema_version": "phase-3-evaluation.v1",
+        "status": "complete",
+        "status_counts": {
+          "completed": 24,
+          "missing": 0,
+          "review_required": 394,
+          "technical_failure": 0
+        },
+        "submitted": 418
+      },
+      "literal_evidence": {
+        "published_analyses": 24,
+        "status": "revalidated"
+      },
+      "macro_f1_delta_vs_baseline": -0.2923586138494673,
+      "publication": {
+        "completed": 24,
+        "conditional_error": 0.75,
+        "correct": 6
+      },
+      "retrieval_integrity": {
+        "cases_checked": 0,
+        "development_only": true,
+        "query_group_and_duplicate_exclusions": true
+      },
+      "telemetry": {
+        "calls": {
+          "finalize": 418,
+          "infer": 418,
+          "validate": 418
+        },
+        "inference_attempts_with_unknown_usage": 0,
+        "latency": {
+          "observations": 418,
+          "p50_seconds": 46.88370824995218,
+          "p95_seconds": 78.8819258999836,
+          "sum_seconds": 21187.02032209921
+        },
+        "scope": "Measured graph operation boundaries; excludes unmeasured orchestration and embedding token use",
+        "usage": {
+          "input_tokens": 476229,
+          "output_tokens": 146432
+        }
+      }
+    },
+    "tfidf_logistic_regression": {
+      "cost": "not_assessed",
+      "coverage": 1.0,
+      "coverage_semantics": "class_predictions_only",
+      "evidence": "not_assessed",
+      "latency": "not_assessed",
+      "metrics": {
+        "accuracy": 0.44976076555023925,
+        "confusion_columns": [
+          "Human Factors",
+          "Aircraft",
+          "Procedure",
+          "Company Policy",
+          "Documentation",
+          "Parts and Tools",
+          "Other Operations",
+          "__abstain__"
+        ],
+        "confusion_matrix": [
+          [
+            77,
+            22,
+            23,
+            11,
+            7,
+            3,
+            0,
+            0
+          ],
+          [
+            8,
+            62,
+            13,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            29,
+            27,
+            11,
+            6,
+            2,
+            0,
+            0
+          ],
+          [
+            8,
+            2,
+            5,
+            10,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            7,
+            6,
+            0,
+            11,
+            2,
+            0,
+            0
+          ],
+          [
+            11,
+            3,
+            3,
+            1,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "macro_f1": 0.3090702813343307,
+        "per_class": {
+          "Aircraft": {
+            "f1": 0.5933014354066986,
+            "precision": 0.496,
+            "recall": 0.7380952380952381,
+            "support": 84
+          },
+          "Company Policy": {
+            "f1": 0.3333333333333333,
+            "precision": 0.30303030303030304,
+            "recall": 0.37037037037037035,
+            "support": 27
+          },
+          "Documentation": {
+            "f1": 0.3283582089552239,
+            "precision": 0.36666666666666664,
+            "recall": 0.2972972972972973,
+            "support": 37
+          },
+          "Human Factors": {
+            "f1": 0.5384615384615384,
+            "precision": 0.5384615384615384,
+            "recall": 0.5384615384615384,
+            "support": 143
+          },
+          "Other Operations": {
+            "f1": 0.0,
+            "precision": 0,
+            "recall": 0.0,
+            "support": 6
+          },
+          "Parts and Tools": {
+            "f1": 0.06666666666666667,
+            "precision": 0.125,
+            "recall": 0.045454545454545456,
+            "support": 22
+          },
+          "Procedure": {
+            "f1": 0.30337078651685395,
+            "precision": 0.34177215189873417,
+            "recall": 0.2727272727272727,
+            "support": 99
+          }
+        }
+      },
+      "submitted": 418
+    }
+  },
+  "authorized_api_budget_usd": "0",
+  "classes": [
+    "Human Factors",
+    "Aircraft",
+    "Procedure",
+    "Company Policy",
+    "Documentation",
+    "Parts and Tools",
+    "Other Operations"
+  ],
+  "cohort_sha256": "0c2ea0ce948c9604688fb6357f21a829d7ed1c2cd81448dbad00da4eb5a529ca",
+  "decision": "operational_selection_not_supported",
+  "evaluation_sources_sha256": {
+    "costing.py": "7bc73f3b34dc43591e8f73aa9206f72581d590b3e755b5eda957704dbaff1377",
+    "evaluation.py": "44c4a1a6f9fdc871abc01cf0874e3463479dfe72899536898c81538f38cbdb61",
+    "finops.py": "7da569a7b175d82068485169a244eded5b3da6cd4a9e5dba3c7261a4d775ea2f",
+    "telemetry.py": "898808926d72ab97b2f60be8c2a889f3034d02ac4a766f603e151bfa02921a3d"
+  },
+  "expected": 418,
+  "frozen_sources_sha256": {
+    "apps/ai-worker/hazard_worker/__init__.py": "667d4a15b970b851e20d17510224670c14646cfb6d5a1e388ca6b9cc6da8bf41",
+    "apps/ai-worker/hazard_worker/__main__.py": "6f5d1daf3b988257168210c8b9adde968b4b755296dbe41b92a4348782b64682",
+    "apps/ai-worker/hazard_worker/batch.py": "27d814eccceb4b86fd89f7be6391e40e1cebec8a9654a6b9e0d690ebe720fc84",
+    "apps/ai-worker/hazard_worker/benchmark.py": "79cf5c2ed1d47dfe1edaf6a1078a85d13f35c18dcfbc25b008efb96b1272b320",
+    "apps/ai-worker/hazard_worker/cli.py": "06e9593905e8b04b904d735a6c987b55a58a428086972bb80742c8ce5827ed67",
+    "apps/ai-worker/hazard_worker/contracts.py": "50717183f26187e7376744111d741a714faed9a1913ff0171c2a7172799a236b",
+    "apps/ai-worker/hazard_worker/corpus.py": "3ff81a772300bf4da1b88fb0ce1b74dc7c161f026fb1465deb72efc909d3b97a",
+    "apps/ai-worker/hazard_worker/embeddings.py": "25d9e10efb085294dbdb91f52bbf7dd379655d750424069bbf48980ae3596457",
+    "apps/ai-worker/hazard_worker/graph.py": "a000888bf4f36c738fd136280e355c5c790ffa34a79e832000f4f9e7f6097034",
+    "apps/ai-worker/hazard_worker/inference.py": "a124e889c369d2c54130a6fd794255eb9d02c30b603c20029bb441795d13b732",
+    "apps/ai-worker/hazard_worker/provider.py": "30fe039e542d770962bc400ff48b787dfb963ad1a9597f6b488fa93ce2a79c5c",
+    "apps/ai-worker/hazard_worker/retrieval.py": "64a3b1c5305a9240108f2ba1f2552b9740bf54b3b70a7759af35833e08715bc2",
+    "apps/ai-worker/hazard_worker/settings.py": "7c07e0e7b6c7adabf8315560dc5f8aad215257e32873ef7e0612c3bb2dc11ee9",
+    "apps/ai-worker/hazard_worker/validation.py": "440914fabde19194a3c79f8b6447d7f3ef6b36856543e0609df6a20b8d0fe300",
+    "evaluation/hazard_eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluation/hazard_eval/asrs.py": "5eb386706b1e1ba138148c1a4ccb2e99cb7a6ecf2ee267519d6ff95c9326c681",
+    "evaluation/hazard_eval/asrs_taxonomy.py": "3b4bdd483853713e806864cb8b486e2e7d64abe94be7b6104b16b9bd48284b8c",
+    "evaluation/hazard_eval/baseline.py": "82bb332610fb20f94519aa56b293f0ef5a9516295d880a94a4a1f01740486a85",
+    "evaluation/hazard_eval/clean.py": "a527dc3c2d48f8ba4d278643286455f5350882ff207ef8a489c1d95ffcfe4876",
+    "evaluation/hazard_eval/partition.py": "112aea29589a0c0f972de0087d5e0a9b60c1801c5cedd6fad0fe404f041017c0",
+    "evaluation/hazard_eval/profile.py": "5d6381e41e80a6ecdbca2f43d87f8bcfe6203834c525f7f361153698ed6fe17a"
+  },
+  "historical_generator_sources_sha256": {
+    "apps/ai-worker/hazard_ops/finops.py": "7da569a7b175d82068485169a244eded5b3da6cd4a9e5dba3c7261a4d775ea2f",
+    "apps/ai-worker/hazard_ops/single_call.py": "e4771816b8464acffbe375652fb1aab22c2b5436c44a00f1766cd20c332bc9c7",
+    "docs/phase-3/experiment-local-v1.md": "e3be5836479ceea6badeab0949ccd71726910e4bfd0e658454aee8130a86e0ec",
+    "docs/phase-3/local-experiment-source.v1.py.txt": "406ecf16ba698cb8268414120244eea0152f75e988a4d4fdf6c5eb34c388aa2e"
+  },
+  "inputs_sha256": {
+    "baseline.json": "47ef4709567e1c38da59929787743c7a08059ad4657f7097755ad6259b12076e",
+    "budget.jsonl": "ceabdf70a68a5bf834e32fd928b0a2e292685aaf74391ccc7df517b1c0f80b18",
+    "labels.json": "798bbb48e3d2cb71c796c7d62d4635d43f8697eb1928786768ebd68f1298eb82",
+    "preserved-v3.jsonl": "202a3ff4acc6d91c6a986b57b8f852cf27521df6f138097e40d55049b18c54be",
+    "protocol.json": "6941ef887e7503da8a966685d950702956a11239a5f90b8f4d888ce1db309e99",
+    "requests.json": "9c324050ad558aeabb2d4d6779170e49cfdb4b562947a5634c5593a50cd21128",
+    "single.jsonl": "0dfe22ad2394f1beaf828c7bff4b5415d4595ee89cc31bf9bf3b18483fe0121d"
+  },
+  "limitations": [
+    "Previously observed calibration; not independent final evaluation",
+    "One historical execution/seed; no causal or superiority inference",
+    "Partial cost-controlled arm retains missing results in the denominator",
+    "Structural completion and literal evidence do not imply semantic quality"
+  ],
+  "new_model_calls": 0,
+  "new_training_runs": 0,
+  "not_assessed": [
+    "semantic_evidence",
+    "factor_quality",
+    "retrieval_relevance",
+    "expert_acceptance",
+    "judge_calibration",
+    "end_to_end_latency",
+    "economic_cost",
+    "cost_per_accepted"
+  ],
+  "operational_approval": false,
+  "partition_groups": {
+    "disjoint": true,
+    "group_counts": {
+      "calibration": 418,
+      "development": 1252,
+      "test": 417
+    }
+  },
+  "partition_manifest_sha256": "fe1afb267c588e0f5b1bfde68cc8038878f950ccf16adff1961a542aad994ff0",
+  "reanalysis_environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.4"
+  },
+  "schema_version": "phase6-historical-audit.v1",
+  "scope": "observed-historical-calibration-only",
+  "test_evaluated": false
+}

@@ -1,0 +1,12 @@
+{
+  "acn": "99006002",
+  "source_revision": "synthetic-presentation.v1",
+  "input": {
+    "report_id": "phase6-demo-ambiguous",
+    "group_id": "phase6-demo-ambiguous-group",
+    "narrative_version": "synthetic-presentation.v1",
+    "narrative_sha256": "46c97f110bd838a141169208678faa14557807aa2c27d920b6dac1e7acac324e",
+    "schema_version": "analysis-input.v1",
+    "narrative": "SINTÉTICO — demonstração de ambiguidade: a anotação menciona uma divergência, sem descrever o problema principal."
+  }
+}

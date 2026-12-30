@@ -1,0 +1,12 @@
+{
+  "acn": "99006001",
+  "source_revision": "synthetic-presentation.v1",
+  "input": {
+    "report_id": "phase6-demo-completed",
+    "group_id": "phase6-demo-completed-group",
+    "narrative_version": "synthetic-presentation.v1",
+    "narrative_sha256": "99b428e0cab31a394075c9e243a809be49c67df610aea25c1bab74bed8caf1c4",
+    "schema_version": "analysis-input.v1",
+    "narrative": "SINTÉTICO — demonstração de regra determinística: a inspeção encontrou um fecho solto."
+  }
+}

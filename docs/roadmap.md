@@ -90,3 +90,60 @@ rejeição de finalização vencida e consulta por versão. Os testes também
 verificaram cache compartilhado e a reserva de custo retida quando uma queda
 deixou o consumo indeterminado. A inferência da validação usou um provedor
 determinístico. [Registro de execução](phase-4/execution.md)
+
+## Fase 5 — Interface e revisão entregue em 30/12/2026
+
+A Parte 1 entregou a migração imutável de revisões humanas (`003_reviews.sql`),
+os novos endpoints REST e OpenAPI 3.1 para perfis, incidentes, fila de revisão
+e revisões humanas, além da aplicação Angular 22 + Tailwind CSS v4 com os
+módulos funcionais **Incidents** (importação ASRS, agendamento com polling e
+inspetor de evidências) e **Review Queue** (revisão humana auditável separada da
+saída original do motor). A Parte 2 concluiu **Overview** e **AI Operations**,
+com agregados PostgreSQL, gráficos ECharts e validação real em navegador.
+A entrada principal agora é `/overview`.
+[Especificação](phase-5/spec.md) · [Plano](phase-5/plan.md) · [Registro de execução](phase-5/execution.md)
+
+## Fase 6 — recorte inicial de 40% implementado em 30/12/2026
+
+O [recorte e a hipótese fundamentada em pesquisa](phase-6/README.md) dividem a
+fase em cinco blocos de 20 pontos. Esta entrega cobre automação em CI e critérios
+técnicos para release da demonstração: workflow de Python, Go, Angular e integração
+PostgreSQL, avaliações sintéticas sem inferência externa, artefatos rastreáveis e
+gate agregado que bloqueia falhas, cancelamentos e verificações ausentes.
+
+O percentual expressa cobertura de escopo, não esforço ou prontidão operacional.
+Implantação, demonstração completa no ambiente de apresentação e benchmark final
+compõem os 60% restantes. A execução hospedada do workflow e a proteção de branch
+permanecem pendentes; a [validação local](phase-6/execution.md) não as substitui.
+O gate sintético não aceita modelos nem altera o teste reservado ou os ADRs.
+
+## Fase 6 — apresentação local e reanálise em 30/12/2026
+
+O usuário definiu o destino atual como **apresentação apenas local**. Foram
+acrescentados empacotamento de Angular/API/worker, instalação isolada dos locks,
+operação supervisionada, migrações, saúde, volume persistente, logs e procedimento
+de backup/recuperação e rollback. O stack foi executado localmente; nenhum recurso
+externo foi publicado ou teve seu acesso alterado.
+
+A demonstração usa duas narrativas originais identificadas como sintéticas,
+preparação idempotente e perfil determinístico. O fluxo foi exercitado em navegador
+real desde importação/agendamento até análise/evidência, encaminhamento por
+ambiguidade, registros ilustrativos de revisão separados e atualização de Overview
+e AI Operations. Os registros da automação não são avaliações humanas especializadas.
+
+O quinto bloco recebeu protocolo prévio à reanálise de dados históricos já
+observados, auditoria de fontes/grupos e comparação reproduzível dos quatro braços.
+O braço controlado preservado tem 376 resultados, com 42 ausências mantidas no
+denominador 418. A conclusão negativa não sustenta seleção operacional ou vantagem
+de qualidade/custo. Revisão científica independente confirmou os cálculos com
+ressalvas; semântica, referência especializada e confirmação independente final
+continuam pendentes. Os 417 relatos finais não foram usados para predição,
+seleção ou calibração; não houve novas inferências ou chamadas pagas.
+
+**80/100 pontos implementados**, pelos mesmos cinco blocos de 20: quatro completos;
+o quinto parcial fica sem crédito integral. O percentual é conservador e não mede
+prontidão operacional. Não se declara 100% ou encerramento: CI hospedada/proteção
+de branch e critérios de avaliação ainda não têm toda a evidência necessária.
+[Estado por bloco](phase-6/README.md) · [Operação](phase-6/operations.md) ·
+[Demonstração](phase-6/demo.md) · [Benchmark](phase-6/benchmark.md) ·
+[Validação e pendências](phase-6/execution.md)

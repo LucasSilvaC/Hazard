@@ -1,0 +1,44 @@
+{
+  "schema_version": "presentation-fixture.v1",
+  "synthetic": true,
+  "source": "Original fictional narratives authored for the Hazard presentation",
+  "conditions_of_use": "Use and modification permitted for Hazard demonstrations and tests; fictional ACNs, not ASRS records; never mix with research evaluation or operational reports.",
+  "real_inference": false,
+  "operational_approval": false,
+  "profile_id": "deterministic.v1",
+  "source_revision": "synthetic-presentation.v1",
+  "cases": [
+    {
+      "name": "completed",
+      "expected_status": "completed",
+      "import": {
+        "acn": "99006001",
+        "source_revision": "synthetic-presentation.v1",
+        "input": {
+          "report_id": "phase6-demo-completed",
+          "group_id": "phase6-demo-completed-group",
+          "narrative_version": "synthetic-presentation.v1",
+          "narrative_sha256": "99b428e0cab31a394075c9e243a809be49c67df610aea25c1bab74bed8caf1c4",
+          "schema_version": "analysis-input.v1",
+          "narrative": "SINTÉTICO — demonstração de regra determinística: a inspeção encontrou um fecho solto."
+        }
+      }
+    },
+    {
+      "name": "ambiguous",
+      "expected_status": "review_required",
+      "import": {
+        "acn": "99006002",
+        "source_revision": "synthetic-presentation.v1",
+        "input": {
+          "report_id": "phase6-demo-ambiguous",
+          "group_id": "phase6-demo-ambiguous-group",
+          "narrative_version": "synthetic-presentation.v1",
+          "narrative_sha256": "46c97f110bd838a141169208678faa14557807aa2c27d920b6dac1e7acac324e",
+          "schema_version": "analysis-input.v1",
+          "narrative": "SINTÉTICO — demonstração de ambiguidade: a anotação menciona uma divergência, sem descrever o problema principal."
+        }
+      }
+    }
+  ]
+}

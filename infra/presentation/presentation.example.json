@@ -1,0 +1,6 @@
+{
+  "project": "hazard-presentation",
+  "web_port": 8180,
+  "api_port": 8181,
+  "postgres_port": 55460
+}

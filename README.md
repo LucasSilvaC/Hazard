@@ -39,6 +39,7 @@ Use o formato `tipo(escopo): assunto`, como `feat(item): subject`. O hook valida
 - [Revisão independente da fase 2](docs/phase-2/review.md)
 - [Avaliações e FinOps locais da fase 3](docs/phase-3/README.md)
 - [API, fila PostgreSQL e integração local da Fase 4](docs/phase-4/README.md)
+- [Fase 6: CI, apresentação local, demonstração e limites do benchmark](docs/phase-6/README.md)
 
 ## Estrutura do monorepo
 
