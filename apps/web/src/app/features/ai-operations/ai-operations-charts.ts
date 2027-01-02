@@ -1,11 +1,14 @@
 import type { EChartsCoreOption } from 'echarts/core';
 import { ATTEMPT_OUTCOMES, JobReliability, ProfileBudgetSummary } from '../../core/contracts';
+import { CHART, CHART_SEQUENCE, CHART_TEXT_STYLE } from '../../shared/ui/echarts-panel/chart-theme';
 import { attemptOutcomeLabel } from '../../shared/ui/formatters';
 
 export function buildBudgetChart(budgets: readonly ProfileBudgetSummary[]): EChartsCoreOption {
   const percent = (amount: number, limit: number): number =>
     limit > 0 ? (amount / limit) * 100 : 0;
   return {
+    textStyle: CHART_TEXT_STYLE,
+    color: CHART_SEQUENCE,
     tooltip: {
       trigger: 'axis',
       renderMode: 'richText',
@@ -14,7 +17,7 @@ export function buildBudgetChart(budgets: readonly ProfileBudgetSummary[]): ECha
     },
     legend: { bottom: 0 },
     grid: { top: 12, right: 24, bottom: 64, left: 12, containLabel: true },
-    xAxis: { type: 'value', name: '% do limite', min: 0, axisLabel: { formatter: '{value}%' } },
+    xAxis: { type: 'value', name: '% do limite', nameLocation: 'middle', nameGap: 28, min: 0, axisLabel: { formatter: '{value}%' } },
     yAxis: {
       type: 'category',
       data: budgets.map((budget) => budget.profile_id),
@@ -25,21 +28,21 @@ export function buildBudgetChart(budgets: readonly ProfileBudgetSummary[]): ECha
         type: 'bar',
         name: 'Gasto realizado',
         stack: 'budget',
-        color: '#7c42e6',
+        color: CHART.accent,
         data: budgets.map((budget) => percent(budget.spent, budget.budget_limit)),
       },
       {
         type: 'bar',
         name: 'Saldo retido',
         stack: 'budget',
-        color: '#f59e0b',
+        color: CHART.warning,
         data: budgets.map((budget) => percent(budget.held, budget.budget_limit)),
       },
       {
         type: 'bar',
         name: 'Saldo disponível',
         stack: 'budget',
-        color: '#cbd5e1',
+        color: CHART.grid,
         data: budgets.map((budget) => percent(budget.remaining, budget.budget_limit)),
       },
     ],
@@ -49,6 +52,8 @@ export function buildBudgetChart(budgets: readonly ProfileBudgetSummary[]): ECha
 export function buildReliabilityChart(reliability: JobReliability): EChartsCoreOption {
   const states = reliability.states;
   return {
+    textStyle: CHART_TEXT_STYLE,
+    color: CHART_SEQUENCE,
     tooltip: { trigger: 'item', renderMode: 'richText' },
     legend: { bottom: 0, type: 'scroll' },
     series: [
@@ -61,10 +66,10 @@ export function buildReliabilityChart(reliability: JobReliability): EChartsCoreO
         showEmptyCircle: false,
         label: { show: false },
         data: [
-          { name: 'Na fila', value: states.queued, itemStyle: { color: '#0284c7' } },
-          { name: 'Em execução', value: states.running, itemStyle: { color: '#7c42e6' } },
-          { name: 'Jobs concluídos', value: states.succeeded, itemStyle: { color: '#10b981' } },
-          { name: 'Jobs falhos', value: states.failed, itemStyle: { color: '#e11d48' } },
+          { name: 'Na fila', value: states.queued, itemStyle: { color: CHART.info } },
+          { name: 'Em execução', value: states.running, itemStyle: { color: CHART.accent } },
+          { name: 'Jobs concluídos', value: states.succeeded, itemStyle: { color: CHART.success } },
+          { name: 'Jobs falhos', value: states.failed, itemStyle: { color: CHART.danger } },
         ],
       },
       {

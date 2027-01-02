@@ -37,7 +37,6 @@ describe('App', () => {
     ]);
     expect(host.textContent).not.toContain('Parte 2');
     const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/healthz').flush({ status: 'ok' });
     http.expectOne((request) => request.url === '/v1/overview').flush({
       window_days: 30,
       totals: {

@@ -8,7 +8,7 @@ import { buildNarrativeSegments } from './evidence-segments';
   template: `
     <div class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-        <span class="font-semibold uppercase tracking-wider text-slate-500">
+        <span class="font-semibold text-slate-500">
           Narrativa original verificável
         </span>
         @if (evidences().length > 0) {
@@ -39,7 +39,7 @@ import { buildNarrativeSegments } from './evidence-segments';
           <p class="mt-1 text-amber-900">
             Os trechos citados abaixo não correspondem exatamente ao texto desta versão da narrativa:
           </p>
-          <ul class="mt-2 list-disc space-y-1 pl-5 font-mono text-amber-950">
+          <ul class="mt-2 list-disc space-y-1 pl-5 font-serif text-amber-950">
             @for (quote of result().unmatchedQuotes; track quote) {
               <li class="break-words">{{ quote }}</li>
             }
@@ -47,14 +47,14 @@ import { buildNarrativeSegments } from './evidence-segments';
         </div>
       }
 
-      <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 font-mono text-sm leading-relaxed text-slate-800 whitespace-pre-wrap break-words">
+      <div class="rounded-xl border border-slate-200 bg-white p-5 font-serif text-base leading-7 text-slate-800 whitespace-pre-wrap break-words">
         @for (segment of result().segments; track segment.start) {
           @if (segment.highlighted) {
             <mark
               [class]="
                 segment.active
-                  ? 'rounded bg-amber-300 px-0.5 font-semibold text-slate-950 ring-2 ring-amber-600'
-                  : 'rounded bg-amber-100 px-0.5 text-slate-950 ring-1 ring-amber-300'
+                  ? 'rounded-sm bg-amber-300 px-0.5 font-semibold text-slate-950 ring-2 ring-amber-600'
+                  : 'rounded-sm bg-amber-100 px-0.5 text-slate-950 ring-1 ring-amber-300'
               "
             >{{ segment.text }}</mark>
           } @else {

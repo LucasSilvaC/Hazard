@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "test:ci": "ng test --watch=false"
+    "test:ci": "ng test --watch=false",
+    "design:build": "node scripts/build-design.mjs"
   },
   "private": true,
   "packageManager": "npm@11.12.1",
@@ -18,8 +19,12 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@fontsource-variable/public-sans": "^6.0.2",
+    "@fontsource-variable/roboto-mono": "^6.0.1",
+    "@fontsource-variable/source-serif-4": "^6.0.3",
     "echarts": "^6.1.0",
     "rxjs": "~7.8.0",
+    "three": "^0.188.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
@@ -27,6 +32,8 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
     "@tailwindcss/postcss": "^4.1.12",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
     "jsdom": "^31.0.0",
     "postcss": "^8.5.3",
     "prettier": "^3.8.1",

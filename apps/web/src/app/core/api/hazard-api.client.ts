@@ -112,6 +112,7 @@ export class HazardApiClient {
   listReviewQueue(
     status?: ReviewQueueStatusFilter,
     limit?: number,
+    offset?: number,
   ): Observable<ReviewQueueListResponse> {
     let params = new HttpParams();
     if (status !== undefined) {
@@ -119,6 +120,9 @@ export class HazardApiClient {
     }
     if (limit !== undefined) {
       params = params.set('limit', String(limit));
+    }
+    if (offset !== undefined && offset > 0) {
+      params = params.set('offset', String(offset));
     }
 
     return this.http

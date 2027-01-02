@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hazard: exemplo do padrão visual</title>
+  <link rel="stylesheet" href="gerado/tokens.css">
+  <link rel="stylesheet" href="gerado/elementos-3d.css">
+  <link rel="stylesheet" href="exemplo.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="largura">
+      <a class="marca" href="#tela"><img src="gerado/hazard-icon-institucional.svg" alt="">Hazard</a>
+      <nav aria-label="Seções do exemplo">
+        <a href="#tela" aria-current="true">Tela</a>
+        <a href="#elementos">Elementos 3D</a>
+        <a href="#cores">Cores</a>
+        <a href="#tipografia">Tipografia</a>
+        <a href="#controles">Controles</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="largura">
+    <section id="tela">
+      <header class="titulo">
+        <div>
+          <h1>Fila de revisão</h1>
+          <p>Compare a narrativa com a saída do motor e registre sua decisão.</p>
+        </div>
+        <div class="segmentos filtro" id="filtro" role="group" aria-label="Filtrar fila">
+          <button type="button" aria-pressed="true">Pendentes</button>
+          <button type="button" aria-pressed="false">Revisadas</button>
+          <button type="button" aria-pressed="false">Todas</button>
+        </div>
+      </header>
+
+      <div class="abertura">
+        <dl class="registro">
+          <div><dt><i class="aco"></i>Incidentes importados</dt><dd>128</dd><dd>134 narrativas</dd></div>
+          <div><dt><i class="ocre"></i>Revisão necessária</dt><dd>30,8%</dd><dd>37 de 120 análises</dd></div>
+          <div><dt><i class="ocre"></i>Pendências na fila</dt><dd>14</dd><dd>61 análises revisadas</dd></div>
+          <div><dt><i class="azul"></i>Revisões registradas</dt><dd>61</dd><dd>38 aprovadas</dd></div>
+        </dl>
+
+        <figure class="prancha">
+          <div id="aeronave" role="img" aria-label="Modelo tridimensional de um bimotor comercial genérico"></div>
+          <figcaption>
+            <span id="legenda">Arraste para girar.</span>
+            <span class="segmentos" id="vistas" role="group" aria-label="Vista da aeronave">
+              <button type="button" data-vista="perspective" aria-pressed="true">Perspectiva</button>
+              <button type="button" data-vista="top" aria-pressed="false">Planta</button>
+              <button type="button" data-vista="side" aria-pressed="false">Perfil</button>
+              <button type="button" data-vista="front" aria-pressed="false">Frente</button>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="colunas">
+        <article class="painel">
+          <h2>Narrativa original</h2>
+          <p class="narrativa">During a scheduled overnight check the technician replaced the hydraulic line clamp. <mark>The work card did not list the torque value for the replacement part.</mark> The panel was signed off without a second inspection.</p>
+        </article>
+        <article class="painel">
+          <h2>Análise do motor</h2>
+          <p><span class="selo ocre"><i></i>Revisão necessária</span></p>
+          <dl class="ficha">
+            <div><dt>Categoria proposta</dt><dd>Procedure</dd></div>
+            <div><dt>Versão do grafo</dt><dd><code>graph.v1</code></dd></div>
+            <div><dt>Revisor</dt><dd>Aguardando decisão</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="painel tabela">
+        <table>
+          <thead><tr><th>Incidente</th><th>Job</th><th>Revisão humana</th><th>Atualizado em</th></tr></thead>
+          <tbody>
+            <tr><td><code>synthetic-maintenance-1</code></td><td><span class="selo musgo"><i></i>Concluído</span></td><td><span class="selo petroleo"><i></i>Corrigida</span></td><td>29/12/2026, 11:20</td></tr>
+            <tr><td><code>synthetic-maintenance-2</code></td><td><span class="selo azul"><i></i>Em execução</span></td><td><span class="selo aco">Pendente</span></td><td>29/12/2026, 11:18</td></tr>
+            <tr><td><code>synthetic-maintenance-3</code></td><td><span class="selo tijolo"><i></i>Falhou</span></td><td><span class="selo aco">Pendente</span></td><td>29/12/2026, 11:02</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="elementos">
+      <h2>Elementos 3D em CSS</h2>
+      <div class="colunas">
+        <figure class="painel elemento">
+          <div class="hz-recorder" aria-hidden="true">
+            <div class="hz-recorder__body">
+              <div class="hz-recorder__box hz-recorder__box--base"><div class="hz-recorder__face hz-recorder__face--front"></div><div class="hz-recorder__face hz-recorder__face--right"></div><div class="hz-recorder__face hz-recorder__face--top"></div></div>
+              <div class="hz-recorder__box hz-recorder__box--main"><div class="hz-recorder__face hz-recorder__face--front"><div class="hz-recorder__plate"></div></div><div class="hz-recorder__face hz-recorder__face--right"></div><div class="hz-recorder__face hz-recorder__face--top"></div></div>
+              <div class="hz-recorder__box hz-recorder__box--memory"><div class="hz-recorder__face hz-recorder__face--front"></div><div class="hz-recorder__face hz-recorder__face--right"></div><div class="hz-recorder__face hz-recorder__face--top"></div></div>
+            </div>
+          </div>
+          <figcaption><strong>Gravador de voo.</strong> Registros ainda vazios: incidentes e fila de revisão.</figcaption>
+        </figure>
+        <figure class="painel elemento">
+          <div class="hz-horizon" id="horizonte" aria-hidden="true">
+            <div class="hz-horizon__case"><div class="hz-horizon__ball"></div><div class="hz-horizon__aircraft"></div></div>
+          </div>
+          <figcaption>
+            <strong>Horizonte artificial.</strong> Motor sem atividade: operações de IA.
+            <label>Inclinação <input id="inclinacao" type="range" min="-45" max="45" value="-12"></label>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="cores">
+      <h2>Cores</h2>
+      <div id="escalas"></div>
+    </section>
+
+    <section id="tipografia">
+      <h2>Tipografia</h2>
+      <dl class="tipos">
+        <div><dt>Public Sans<br>interface</dt><dd class="t1">Fila de revisão</dd></div>
+        <div><dt>Source Serif 4<br>texto da fonte</dt><dd class="t2">The panel was signed off without a second inspection.</dd></div>
+        <div><dt>Roboto Mono<br>identificadores</dt><dd class="t3">a1b2c3d4 · graph.v1</dd></div>
+      </dl>
+    </section>
+
+    <section id="controles">
+      <h2>Controles</h2>
+      <form class="painel controles" onsubmit="return false">
+        <label>Identificação do revisor<input type="text" placeholder="ex.: analista.silva"></label>
+        <label>Categoria corrigida<select><option>Documentation</option><option>Procedure</option></select></label>
+        <div class="botoes">
+          <button class="botao primario">Registrar revisão</button>
+          <button class="botao">Atualizar</button>
+          <button class="botao" disabled>Limpar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape"><p class="largura">Exemplo do padrão visual, com dados fictícios. O Hazard é um projeto independente, sem vínculo com órgãos públicos.</p></footer>
+
+  <script src="gerado/hazard-3d.js"></script>
+  <script>
+    const escalas = {
+      'Aço (neutros)': ['slate', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]],
+      'Azul institucional (ação)': ['brand', [50, 100, 200, 300, 400, 500, 600, 700, 800]],
+      'Ocre (atenção, evidência)': ['amber', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]],
+      'Musgo (concluído)': ['emerald', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]],
+      'Petróleo (correção)': ['sky', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]],
+      'Tijolo (falha, rejeição)': ['rose', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]],
+    };
+    const raiz = getComputedStyle(document.documentElement);
+    for (const [nome, [chave, passos]] of Object.entries(escalas)) {
+      const linha = document.createElement('div');
+      linha.className = 'escala';
+      linha.innerHTML = `<p>${nome}</p><ol>${passos.map((passo) => {
+        const cor = raiz.getPropertyValue(`--color-${chave}-${passo}`).trim();
+        return `<li style="background:${cor};color:${passo >= 400 ? '#fff' : '#121b23'}">${passo}<span>${cor}</span></li>`;
+      }).join('')}</ol>`;
+      document.getElementById('escalas').append(linha);
+    }
+
+    const vistas = document.getElementById('vistas');
+    try {
+      const cena = Hazard3D.mountAircraft(document.getElementById('aeronave'));
+      vistas.addEventListener('click', ({ target }) => {
+        if (!target.dataset.vista) return;
+        for (const botao of vistas.children) botao.setAttribute('aria-pressed', botao === target);
+        cena.setView(target.dataset.vista);
+      });
+    } catch {
+      vistas.hidden = true;
+      document.getElementById('legenda').textContent = 'Este navegador não oferece WebGL para exibir o modelo.';
+    }
+
+    const filtro = document.getElementById('filtro');
+    filtro.addEventListener('click', ({ target }) => {
+      if (target === filtro) return;
+      for (const botao of filtro.children) botao.setAttribute('aria-pressed', botao === target);
+    });
+
+    // Marca na barra a seção que está no topo da tela.
+    const links = [...document.querySelectorAll('.barra nav a')];
+    const marcar = () => {
+      const fim = innerHeight + scrollY >= document.body.scrollHeight - 2;
+      const atual = fim ? links.at(-1) : links.findLast((link) => document.querySelector(link.hash).getBoundingClientRect().top < 120) ?? links[0];
+      for (const link of links) link.toggleAttribute('aria-current', link === atual);
+    };
+    addEventListener('scroll', marcar, { passive: true });
+    marcar();
+
+    document.getElementById('inclinacao').addEventListener('input', ({ target }) => {
+      document.getElementById('horizonte').style.setProperty('--roll', `${target.value}deg`);
+    });
+  </script>
+</body>
+</html>

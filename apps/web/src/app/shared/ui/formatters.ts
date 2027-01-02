@@ -81,6 +81,25 @@ export function reviewDecisionLabel(
   }
 }
 
+const REVIEW_REASON_LABELS: Readonly<Record<string, string>> = {
+  ambiguous: 'Mais de uma categoria possível',
+  insufficient_evidence: 'Evidência insuficiente no relato',
+  corrections_exhausted: 'Tentativas de correção esgotadas',
+  schema_invalid: 'Resposta do motor fora do formato esperado',
+  classification_missing: 'Categoria não informada pelo motor',
+  narrative_identity_mismatch: 'Resposta vinculada a outra narrativa',
+  offset_pair_required: 'Posição do trecho citado incompleta',
+  offset_mismatch: 'Posição do trecho citado não confere',
+  quote_not_found: 'Trecho citado não existe no relato',
+  budget_exhausted: 'Orçamento de inferência esgotado',
+  synthetic_profile: 'Perfil de demonstração, sem modelo de linguagem',
+};
+
+/** Traduz os códigos do motor; motivos em texto livre passam sem alteração. */
+export function reviewReasonLabel(reason: string): string {
+  return REVIEW_REASON_LABELS[reason] ?? reason;
+}
+
 export function jobStateTone(state: JobState | null | undefined): BadgeTone {
   switch (state) {
     case 'queued':

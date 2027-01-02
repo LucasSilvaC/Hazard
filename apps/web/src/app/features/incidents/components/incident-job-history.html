@@ -1,0 +1,63 @@
+<header class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4">
+  <div>
+    <h2 class="text-sm font-bold text-slate-950">
+      Histórico de jobs ({{ jobs().length }})
+    </h2>
+    <p class="text-xs text-slate-500">
+      Execuções assíncronas registradas para este incidente.
+    </p>
+  </div>
+</header>
+
+@if (jobs().length === 0) {
+  <div class="px-5 py-6 text-xs text-slate-600">
+    Nenhum job de análise foi agendado para este incidente.
+  </div>
+} @else {
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
+      <thead class="bg-slate-50 font-semibold text-slate-500">
+        <tr>
+          <th scope="col" class="px-4 py-3">Job</th>
+          <th scope="col" class="px-4 py-3">Versão narrativa</th>
+          <th scope="col" class="px-4 py-3">Perfil</th>
+          <th scope="col" class="px-4 py-3">Estado</th>
+          <th scope="col" class="px-4 py-3">Tentativas</th>
+          <th scope="col" class="px-4 py-3">Último erro</th>
+          <th scope="col" class="px-4 py-3">Atualizado em</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 bg-white">
+        @for (job of jobs(); track job.job_id) {
+          <tr class="hover:bg-slate-50/70">
+            <td class="whitespace-nowrap px-4 py-3 font-mono font-semibold text-slate-900" [title]="job.job_id">
+              {{ formatShortId(job.job_id) }}
+            </td>
+            <td class="whitespace-nowrap px-4 py-3 font-mono text-slate-700">
+              {{ job.narrative_version }}
+            </td>
+            <td class="whitespace-nowrap px-4 py-3 font-mono text-slate-700">
+              {{ job.profile_id }}
+            </td>
+            <td class="whitespace-nowrap px-4 py-3">
+              <hz-status-badge
+                [label]="formatJobState(job.state)"
+                [tone]="resolveJobTone(job.state)"
+                [dot]="true"
+              />
+            </td>
+            <td class="whitespace-nowrap px-4 py-3 font-mono tabular-nums text-slate-700">
+              {{ job.attempt_count }}/{{ job.max_attempts }}
+            </td>
+            <td class="max-w-xs px-4 py-3 font-mono text-rose-700 break-words">
+              {{ job.last_error ?? '—' }}
+            </td>
+            <td class="whitespace-nowrap px-4 py-3 text-slate-600 tabular-nums">
+              {{ formatDate(job.updated_at) }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

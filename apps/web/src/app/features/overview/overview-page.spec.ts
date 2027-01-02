@@ -205,7 +205,7 @@ describe('OverviewPage', () => {
 
     const root: HTMLElement = fixture.nativeElement;
     const buttons = Array.from(root.querySelectorAll('button'));
-    const button7d = buttons.find((btn) => btn.textContent?.trim() === '7d');
+    const button7d = buttons.find((btn) => btn.textContent?.trim() === '7 dias');
     expect(button7d).toBeDefined();
     expect(button7d?.getAttribute('aria-pressed')).toBe('false');
 

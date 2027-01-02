@@ -1,0 +1,199 @@
+<hz-page-header
+  title="Fila de revisão"
+  subtitle="Abra um relatório para comparar o relato com a análise e registrar sua decisão."
+>
+  <div actions class="flex flex-wrap items-center gap-2">
+    <div
+      role="group"
+      aria-label="Filtrar fila de revisão"
+      class="inline-flex h-10 divide-x divide-slate-300 overflow-hidden rounded-md border border-slate-300 bg-white text-sm"
+    >
+      @for (tab of filterTabs; track tab.value) {
+        <button
+          type="button"
+          (click)="setStatus(tab.value)"
+          [attr.aria-pressed]="facade.query().status === tab.value"
+          [class]="
+            facade.query().status === tab.value
+              ? 'cursor-pointer bg-brand-600 px-4 font-semibold text-white transition-colors hover:bg-brand-700 -outline-offset-3'
+              : 'cursor-pointer px-4 text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 -outline-offset-3'
+          "
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+
+    <hz-refresh-button [loading]="facade.loading()" (refresh)="facade.refresh()" />
+  </div>
+</hz-page-header>
+
+@if (facade.error(); as errorMessage) {
+  <hz-error-banner
+    title="Falha ao carregar fila de revisão"
+    [message]="errorMessage"
+    [showRetry]="true"
+    (retry)="facade.refresh()"
+  />
+} @else if (facade.loading() && facade.items().length === 0) {
+  <div
+    class="divide-y divide-slate-200 border border-slate-200 bg-white"
+    role="status"
+    aria-label="Carregando fila de revisão"
+  >
+    @for (slot of skeletonSlots(); track slot) {
+      <div class="grid animate-pulse gap-4 px-5 py-5 lg:grid-cols-[14rem_minmax(0,1fr)_12rem] lg:gap-8 lg:px-6">
+        <div class="space-y-2.5">
+          <div class="h-5 w-40 bg-slate-200"></div>
+          <div class="h-3.5 w-28 bg-slate-100"></div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="h-4 w-full bg-slate-100"></div>
+          <div class="h-4 w-11/12 bg-slate-100"></div>
+          <div class="h-4 w-3/5 bg-slate-100"></div>
+        </div>
+        <div class="h-5 w-32 bg-slate-200"></div>
+      </div>
+    }
+  </div>
+} @else if (facade.total() === 0) {
+  <hz-empty-state
+    illustration="recorder"
+    [title]="emptyTitle()"
+    [description]="emptyDescription()"
+  >
+    <a
+      routerLink="/incidents"
+      class="inline-flex h-10 cursor-pointer items-center rounded-md bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+    >
+      Explorar incidentes
+    </a>
+  </hz-empty-state>
+} @else {
+  <ol
+    aria-label="Relatórios da fila"
+    [attr.aria-busy]="facade.loading()"
+    [class.opacity-60]="facade.loading()"
+    class="divide-y divide-slate-200 border border-slate-200 bg-white transition-opacity"
+  >
+    @for (item of facade.items(); track item.analysis_version) {
+      @let preview = facade.preview(item);
+      <!-- O link do título cobre a linha inteira; "Ler mais" fica acima dele. -->
+      <li
+        class="group/row relative grid cursor-pointer gap-4 px-5 py-5 transition-colors hover:bg-brand-50 lg:grid-cols-[14rem_minmax(0,1fr)_12rem] lg:gap-8 lg:px-6"
+      >
+        <div class="min-w-0">
+          <h2 class="text-base leading-snug font-semibold break-words text-slate-950">
+            <a
+              [routerLink]="['/review-queue', item.report_id, item.analysis_version]"
+              [queryParams]="reportParams($index)"
+              class="cursor-pointer underline-offset-4 group-hover/row:text-brand-700 group-hover/row:underline after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-3 focus-visible:after:outline-amber-500"
+            >{{ item.report_id }}</a>
+          </h2>
+          <p class="mt-1 text-sm text-slate-600">ACN {{ item.acn }}</p>
+          <p class="text-sm text-slate-600 tabular-nums">
+            {{ formatTimestamp(item.created_at) }}
+          </p>
+        </div>
+
+        <div class="min-w-0">
+          @if (preview.expanded && preview.narrative) {
+            <p
+              [id]="'relato-' + item.analysis_version"
+              class="relative z-10 max-w-[80ch] cursor-text font-serif text-base leading-7 break-words whitespace-pre-wrap text-slate-800"
+            >{{ preview.narrative }}</p>
+          } @else {
+            <p
+              [id]="'relato-' + item.analysis_version"
+              class="line-clamp-3 max-w-[80ch] font-serif text-base leading-7 break-words text-slate-800 lg:line-clamp-2"
+            >{{ item.narrative_excerpt }}@if (isTruncated(item)) {…}</p>
+          }
+
+          @if (preview.error; as previewError) {
+            <p role="alert" class="text-sm font-medium text-rose-700">{{ previewError }}</p>
+          }
+
+          <div class="mt-1 flex flex-wrap items-center gap-x-6 text-sm text-slate-600">
+            @if (hasMore(item)) {
+              <button
+                type="button"
+                (click)="facade.togglePreview(item)"
+                [disabled]="preview.loading"
+                [attr.aria-expanded]="preview.expanded"
+                [attr.aria-controls]="'relato-' + item.analysis_version"
+                [attr.aria-label]="(preview.expanded ? 'Ler menos do relato ' : 'Ler mais do relato ') + item.report_id"
+                class="group/more relative z-10 inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-800 disabled:cursor-progress"
+              >
+                <span class="underline decoration-brand-300 underline-offset-4 group-hover/more:decoration-brand-700">
+                  {{ preview.loading ? 'Abrindo relato...' : preview.expanded ? 'Ler menos' : 'Ler mais' }}
+                </span>
+                <svg
+                  class="h-4 w-4 transition-transform"
+                  [class.rotate-180]="preview.expanded"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                ><path d="m5 8 5 5 5-5" /></svg>
+              </button>
+            }
+            @if (item.classification_label) {
+              <p class="py-1">
+                Categoria proposta:
+                <strong class="font-semibold text-slate-900">{{ item.classification_label }}</strong>
+              </p>
+            }
+            @if (item.review_reasons[0]; as firstReason) {
+              <p class="py-1">
+                Motivo da revisão:
+                <strong class="font-semibold text-slate-900">{{ reasonLabel(firstReason) }}</strong>
+                @if (item.review_reasons.length > 1) {
+                  e mais {{ item.review_reasons.length - 1 }}
+                }
+              </p>
+            }
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 lg:flex-col lg:items-start lg:justify-start">
+          @if (item.latest_review; as review) {
+            <div class="space-y-1">
+              <hz-status-badge
+                [label]="decisionLabel(review.decision)"
+                [tone]="decisionTone(review.decision)"
+                [dot]="true"
+              />
+              <p class="text-sm break-words text-slate-600">por {{ review.reviewer_id }}</p>
+            </div>
+          } @else {
+            <hz-status-badge
+              [label]="priorityLabel(item.analysis_status)"
+              [tone]="analysisTone(item.analysis_status)"
+              [dot]="true"
+            />
+          }
+          <span
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover/row:text-brand-800"
+            aria-hidden="true"
+          >
+            Abrir relatório
+            <svg class="h-4 w-4 transition-transform group-hover/row:translate-x-1 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
+          </span>
+        </div>
+      </li>
+    }
+  </ol>
+
+  <hz-pagination
+    class="mt-6 block"
+    ariaLabel="Páginas da fila de revisão"
+    itemsLabel="relatórios"
+    [page]="facade.query().page"
+    [pageSize]="facade.query().pageSize"
+    [pageSizeOptions]="pageSizeOptions"
+    [total]="facade.total()"
+    (pageChange)="setPage($event)"
+    (pageSizeChange)="setPageSize($event)"
+  />
+}

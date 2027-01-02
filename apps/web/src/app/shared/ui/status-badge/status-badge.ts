@@ -45,10 +45,10 @@ export class StatusBadge {
 
   protected readonly badgeClasses = computed(
     () =>
-      `inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-tight ring-1 ring-inset ${TONE_CLASSES[this.tone()]}`,
+      `inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-xs font-semibold ring-1 ring-inset ${TONE_CLASSES[this.tone()]}`,
   );
 
   protected readonly dotClasses = computed(
-    () => `h-1.5 w-1.5 shrink-0 rounded-full ${DOT_CLASSES[this.tone()]}`,
+    () => `h-2 w-2 shrink-0 ${DOT_CLASSES[this.tone()]}`,
   );
 }

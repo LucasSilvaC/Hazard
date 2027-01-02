@@ -16,6 +16,7 @@ import {
   buildReviewDecisionsChartOption,
   buildTaxonomyChartOption,
 } from './overview-charts';
+import { CHART } from '../../shared/ui/echarts-panel/chart-theme';
 import { OverviewFacade } from './overview.facade';
 
 function buildEmptyOverview(windowDays = 30): OverviewResponse {
@@ -298,13 +299,13 @@ describe('overview-charts builders', () => {
         isRecord(jobsCreated)
       ) {
         expect(completed['data']).toEqual([3, 4]);
-        expect(completed['color']).toBe('#10b981');
+        expect(completed['color']).toBe(CHART.success);
         expect(reviewRequired['data']).toEqual([1, 0]);
-        expect(reviewRequired['color']).toBe('#f59e0b');
+        expect(reviewRequired['color']).toBe(CHART.warning);
         expect(humanReviews['data']).toEqual([2, 3]);
-        expect(humanReviews['color']).toBe('#7c42e6');
+        expect(humanReviews['color']).toBe(CHART.accent);
         expect(jobsCreated['data']).toEqual([5, 2]);
-        expect(jobsCreated['color']).toBe('#64748b');
+        expect(jobsCreated['color']).toBe(CHART.muted);
       }
     }
   });
@@ -358,17 +359,17 @@ describe('overview-charts builders', () => {
           {
             name: 'Aprovadas',
             value: 5,
-            itemStyle: { color: '#10b981' },
+            itemStyle: { color: CHART.success },
           },
           {
             name: 'Corrigidas',
             value: 3,
-            itemStyle: { color: '#0284c7' },
+            itemStyle: { color: CHART.info },
           },
           {
             name: 'Rejeitadas',
             value: 1,
-            itemStyle: { color: '#e11d48' },
+            itemStyle: { color: CHART.danger },
           },
         ]);
       }

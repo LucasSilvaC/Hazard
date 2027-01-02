@@ -6,6 +6,7 @@ import {
   TaxonomyDistributionItem,
   TaxonomyLabel,
 } from '../../core/contracts';
+import { CHART, CHART_TEXT_STYLE } from '../../shared/ui/echarts-panel/chart-theme';
 import { formatShortDate } from '../../shared/ui/formatters';
 
 export function buildDailySeriesChartOption(
@@ -21,22 +22,22 @@ export function buildDailySeriesChartOption(
   const showSymbols = series.length <= 14;
 
   return {
+    textStyle: CHART_TEXT_STYLE,
     tooltip: {
       trigger: 'axis',
-      backgroundColor: '#0f172a',
+      backgroundColor: CHART.ink,
       borderWidth: 0,
       textStyle: {
-        color: '#f8fafc',
+        color: CHART.onInk,
         fontSize: 12,
       },
     },
     legend: {
       bottom: 0,
-      icon: 'roundRect',
-      itemWidth: 10,
+      itemWidth: 24,
       itemHeight: 10,
       textStyle: {
-        color: '#475569',
+        color: CHART.text,
         fontSize: 12,
       },
     },
@@ -52,10 +53,10 @@ export function buildDailySeriesChartOption(
       boundaryGap: false,
       data: labels,
       axisLine: {
-        lineStyle: { color: '#cbd5e1' },
+        lineStyle: { color: CHART.axis },
       },
       axisLabel: {
-        color: '#64748b',
+        color: CHART.text,
         fontSize: 11,
       },
     },
@@ -64,12 +65,12 @@ export function buildDailySeriesChartOption(
       minInterval: 1,
       splitLine: {
         lineStyle: {
-          color: '#e2e8f0',
+          color: CHART.grid,
           type: 'dashed',
         },
       },
       axisLabel: {
-        color: '#64748b',
+        color: CHART.text,
         fontSize: 11,
       },
     },
@@ -77,39 +78,43 @@ export function buildDailySeriesChartOption(
       {
         name: 'Concluídas',
         type: 'line',
-        smooth: true,
+        smooth: false,
         showSymbol: showSymbols,
+        symbol: 'circle',
         symbolSize: 6,
-        color: '#10b981',
+        color: CHART.success,
         lineStyle: {
           width: 2.25,
-          color: '#10b981',
+          color: CHART.success,
         },
         data: completedData,
       },
       {
         name: 'Revisão necessária',
         type: 'line',
-        smooth: true,
+        smooth: false,
         showSymbol: showSymbols,
+        symbol: 'triangle',
         symbolSize: 6,
-        color: '#f59e0b',
+        color: CHART.warning,
         lineStyle: {
+          type: [8, 3],
           width: 2.25,
-          color: '#f59e0b',
+          color: CHART.warning,
         },
         data: reviewRequiredData,
       },
       {
         name: 'Revisões humanas',
         type: 'line',
-        smooth: true,
+        smooth: false,
         showSymbol: showSymbols,
+        symbol: 'rect',
         symbolSize: 6,
-        color: '#7c42e6',
+        color: CHART.accent,
         lineStyle: {
           width: 2.25,
-          color: '#7c42e6',
+          color: CHART.accent,
         },
         data: humanReviewsData,
       },
@@ -118,12 +123,13 @@ export function buildDailySeriesChartOption(
         type: 'line',
         smooth: false,
         showSymbol: showSymbols,
+        symbol: 'emptyCircle',
         symbolSize: 5,
-        color: '#64748b',
+        color: CHART.muted,
         lineStyle: {
           width: 1.75,
-          type: 'dashed',
-          color: '#64748b',
+          type: 'dotted',
+          color: CHART.muted,
         },
         data: jobsCreatedData,
       },
@@ -148,25 +154,25 @@ export function buildTaxonomyChartOption(
   );
 
   return {
+    textStyle: CHART_TEXT_STYLE,
     tooltip: {
       trigger: 'axis',
       axisPointer: {
         type: 'shadow',
       },
-      backgroundColor: '#0f172a',
+      backgroundColor: CHART.ink,
       borderWidth: 0,
       textStyle: {
-        color: '#f8fafc',
+        color: CHART.onInk,
         fontSize: 12,
       },
     },
     legend: {
       bottom: 0,
-      icon: 'roundRect',
-      itemWidth: 10,
+      itemWidth: 24,
       itemHeight: 10,
       textStyle: {
-        color: '#475569',
+        color: CHART.text,
         fontSize: 12,
       },
     },
@@ -182,12 +188,12 @@ export function buildTaxonomyChartOption(
       minInterval: 1,
       splitLine: {
         lineStyle: {
-          color: '#e2e8f0',
+          color: CHART.grid,
           type: 'dashed',
         },
       },
       axisLabel: {
-        color: '#64748b',
+        color: CHART.text,
         fontSize: 11,
       },
     },
@@ -196,10 +202,10 @@ export function buildTaxonomyChartOption(
       inverse: true,
       data: categories,
       axisLine: {
-        lineStyle: { color: '#cbd5e1' },
+        lineStyle: { color: CHART.axis },
       },
       axisLabel: {
-        color: '#334155',
+        color: CHART.text,
         fontSize: 12,
       },
     },
@@ -208,22 +214,20 @@ export function buildTaxonomyChartOption(
         name: 'Proposta do motor',
         type: 'bar',
         barMaxWidth: 14,
-        color: '#475569',
+        color: CHART.muted,
         itemStyle: {
-          color: '#475569',
-          borderRadius: [0, 4, 4, 0],
-        },
+          color: CHART.muted,
+                  },
         data: engineCounts,
       },
       {
         name: 'Correção humana',
         type: 'bar',
         barMaxWidth: 14,
-        color: '#7c42e6',
+        color: CHART.accent,
         itemStyle: {
-          color: '#7c42e6',
-          borderRadius: [0, 4, 4, 0],
-        },
+          color: CHART.accent,
+                  },
         data: humanCorrectedCounts,
       },
     ],
@@ -234,22 +238,23 @@ export function buildReviewDecisionsChartOption(
   decisions: ReviewDecisionCounts,
 ): EChartsCoreOption {
   return {
+    textStyle: CHART_TEXT_STYLE,
     tooltip: {
       trigger: 'item',
-      backgroundColor: '#0f172a',
+      backgroundColor: CHART.ink,
       borderWidth: 0,
       textStyle: {
-        color: '#f8fafc',
+        color: CHART.onInk,
         fontSize: 12,
       },
     },
     legend: {
       bottom: 0,
-      icon: 'circle',
+      icon: 'rect',
       itemWidth: 10,
       itemHeight: 10,
       textStyle: {
-        color: '#475569',
+        color: CHART.text,
         fontSize: 12,
       },
     },
@@ -261,9 +266,8 @@ export function buildReviewDecisionsChartOption(
         center: ['50%', '44%'],
         avoidLabelOverlap: true,
         itemStyle: {
-          borderColor: '#ffffff',
+          borderColor: CHART.surface,
           borderWidth: 2,
-          borderRadius: 4,
         },
         label: {
           show: false,
@@ -273,24 +277,24 @@ export function buildReviewDecisionsChartOption(
             show: true,
             fontSize: 13,
             fontWeight: 600,
-            color: '#0f172a',
+            color: CHART.ink,
           },
         },
         data: [
           {
             name: 'Aprovadas',
             value: decisions.approved,
-            itemStyle: { color: '#10b981' },
+            itemStyle: { color: CHART.success },
           },
           {
             name: 'Corrigidas',
             value: decisions.corrected,
-            itemStyle: { color: '#0284c7' },
+            itemStyle: { color: CHART.info },
           },
           {
             name: 'Rejeitadas',
             value: decisions.rejected,
-            itemStyle: { color: '#e11d48' },
+            itemStyle: { color: CHART.danger },
           },
         ],
       },

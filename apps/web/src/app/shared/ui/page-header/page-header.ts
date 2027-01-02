@@ -4,18 +4,13 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   selector: 'hz-page-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header class="mb-6 flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
-      <div class="min-w-0 space-y-1">
-        @if (eyebrow()) {
-          <p class="text-xs font-semibold uppercase tracking-widest text-brand-700">
-            {{ eyebrow() }}
-          </p>
-        }
-        <h1 class="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+    <header class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+      <div class="min-w-0">
+        <h1 class="text-3xl leading-tight font-semibold tracking-[-0.02em] break-words text-slate-950 sm:text-4xl">
           {{ title() }}
         </h1>
         @if (subtitle()) {
-          <p class="max-w-3xl text-sm leading-relaxed text-slate-600">
+          <p class="mt-2 text-base text-pretty text-slate-600">
             {{ subtitle() }}
           </p>
         }
@@ -29,5 +24,4 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 export class PageHeader {
   readonly title = input.required<string>();
   readonly subtitle = input<string | null>(null);
-  readonly eyebrow = input<string | null>(null);
 }

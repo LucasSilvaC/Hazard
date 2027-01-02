@@ -27,6 +27,11 @@ export const routes: Routes = [
           import('./features/review-queue').then((module) => module.ReviewQueuePage),
       },
       {
+        path: 'review-queue/:reportId/:analysisVersion',
+        loadComponent: () =>
+          import('./features/review-queue').then((module) => module.ReviewReportPage),
+      },
+      {
         path: 'overview',
         loadComponent: () =>
           import('./features/overview/overview-page').then((module) => module.OverviewPage),

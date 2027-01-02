@@ -246,6 +246,10 @@ describe('IncidentDetailPage', () => {
     expect(engineSection?.textContent).toContain('asrs-similar-77');
     expect(engineSection?.textContent).not.toContain('analista.helena');
 
+    const jobRow = host.querySelector('section[aria-label="Histórico de jobs"] tbody tr');
+    expect(jobRow?.textContent).toContain('deterministic.v1');
+    expect(jobRow?.textContent).toContain('1/3');
+
     expect(reviewsSection?.textContent).toContain('analista.helena');
     expect(reviewsSection?.textContent).toContain('Procedure');
     expect(reviewsSection?.textContent).toContain(
@@ -308,6 +312,9 @@ describe('IncidentDetailPage', () => {
       'insufficient_textual_evidence',
     );
     expect(engineSection?.textContent).toContain('ambiguous_root_cause');
+    expect(host.querySelector('section[aria-label="Histórico de jobs"]')?.textContent).toContain(
+      'Nenhum job de análise foi agendado para este incidente.',
+    );
     expect(engineSection?.textContent).toContain(
       'Nenhum caso semelhante recuperado ou retrieval desabilitado para este perfil.',
     );
@@ -317,7 +324,7 @@ describe('IncidentDetailPage', () => {
     ) as HTMLAnchorElement | null;
     expect(reviewQueueLink).not.toBeNull();
     expect(reviewQueueLink?.getAttribute('href')).toContain(
-      'analysis=66666666-6666-4666-8666-666666666666',
+      '/66666666-6666-4666-8666-666666666666',
     );
   });
 });

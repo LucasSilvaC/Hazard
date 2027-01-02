@@ -1,0 +1,104 @@
+/* Arquivo gerado por `npm run design:build` em apps/web. Não edite. */
+/*
+ * Fonte única dos tokens visuais do Hazard. Documentação: /design.
+ * A cópia em /design/exemplo é gerada por `npm run design:build`.
+ *
+ * As escalas mantêm os nomes do Tailwind (slate, amber, ...) para que as classes
+ * existentes herdem a paleta; o papel de cada escala está no comentário ao lado.
+ */
+:root {
+  --font-sans: 'Public Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Cambria, Georgia, serif;
+  --font-mono: 'Roboto Mono Variable', 'Cascadia Mono', Consolas, monospace;
+
+  /* Neutros: aço */
+  --color-slate-50: #f2f4f5;
+  --color-slate-100: #e7eaec;
+  --color-slate-200: #cfd5d9;
+  --color-slate-300: #89949b;
+  --color-slate-400: #68737a;
+  --color-slate-500: #566169;
+  --color-slate-600: #46515a;
+  --color-slate-700: #36414a;
+  --color-slate-800: #28333c;
+  --color-slate-900: #1c2730;
+  --color-slate-950: #121b23;
+
+  /* Ação e seleção: azul institucional */
+  --color-brand-50: #eef2f5;
+  --color-brand-100: #dfe6ec;
+  --color-brand-200: #bccad6;
+  --color-brand-300: #9bafc0;
+  --color-brand-400: #7c95ab;
+  --color-brand-500: #4f6e89;
+  --color-brand-600: #2f4f6b;
+  --color-brand-700: #243f57;
+  --color-brand-800: #1b3145;
+
+  /* Atenção e evidência textual: ocre */
+  --color-amber-50: #f8f4e8;
+  --color-amber-100: #efe6cb;
+  --color-amber-200: #e0d0a0;
+  --color-amber-300: #cbb57a;
+  --color-amber-400: #b3984f;
+  --color-amber-500: #957a33;
+  --color-amber-600: #7c6427;
+  --color-amber-700: #65511f;
+  --color-amber-800: #524219;
+  --color-amber-900: #443715;
+  --color-amber-950: #2e250d;
+
+  /* Concluído e aprovado: musgo */
+  --color-emerald-50: #f0f4ef;
+  --color-emerald-100: #dfe8dd;
+  --color-emerald-200: #c2d1bf;
+  --color-emerald-300: #9fb59c;
+  --color-emerald-400: #7c987a;
+  --color-emerald-500: #5d7d5d;
+  --color-emerald-600: #4a6a4c;
+  --color-emerald-700: #3c573e;
+  --color-emerald-800: #304633;
+  --color-emerald-900: #273a2a;
+  --color-emerald-950: #18251b;
+
+  /* Informação e correção humana: petróleo */
+  --color-sky-50: #eef3f4;
+  --color-sky-100: #dce7e9;
+  --color-sky-200: #bcd0d4;
+  --color-sky-300: #96b3b9;
+  --color-sky-400: #6f949c;
+  --color-sky-500: #527a83;
+  --color-sky-600: #41666f;
+  --color-sky-700: #35545c;
+  --color-sky-800: #2a444b;
+  --color-sky-900: #22383e;
+  --color-sky-950: #142428;
+
+  /* Falha e rejeição: tijolo */
+  --color-rose-50: #f8f0ee;
+  --color-rose-100: #f0dfdb;
+  --color-rose-200: #dfc1ba;
+  --color-rose-300: #c99c92;
+  --color-rose-400: #b17669;
+  --color-rose-500: #9b584a;
+  --color-rose-600: #86453a;
+  --color-rose-700: #6f382f;
+  --color-rose-800: #5a2e27;
+  --color-rose-900: #4a2721;
+  --color-rose-950: #2f1713;
+
+  /* Cabeçalho institucional */
+  --color-cockpit-950: #14212d;
+  --color-cockpit-900: #1b2d3c;
+  --color-cockpit-800: #2a4053;
+
+  /* Cantos retos; a profundidade vem de bordas, não de sombras */
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+}

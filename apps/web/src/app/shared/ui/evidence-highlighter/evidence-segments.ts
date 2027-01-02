@@ -38,6 +38,21 @@ function hasValidOffsetMatch(
   return narrative.slice(start, end) === quote;
 }
 
+/** Posição literal da evidência: os offsets, se conferirem, ou a primeira ocorrência. */
+export function locateEvidence(
+  narrative: string,
+  evidence: Evidence,
+): { readonly start: number; readonly end: number } | null {
+  if (evidence.quote.length === 0) {
+    return null;
+  }
+  if (hasValidOffsetMatch(narrative, evidence)) {
+    return { start: evidence.start, end: evidence.end };
+  }
+  const start = narrative.indexOf(evidence.quote);
+  return start === -1 ? null : { start, end: start + evidence.quote.length };
+}
+
 export function buildNarrativeSegments(
   narrative: string,
   evidences: readonly Evidence[],

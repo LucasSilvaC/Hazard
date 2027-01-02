@@ -1,37 +1,29 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { BadgeTone } from '../status-badge/status-badge';
 
-const ACCENT_BORDER: Readonly<Record<BadgeTone, string>> = {
-  neutral: 'border-t-slate-300',
-  info: 'border-t-sky-500',
-  success: 'border-t-emerald-500',
-  warning: 'border-t-amber-500',
-  danger: 'border-t-rose-500',
-  accent: 'border-t-brand-500',
-};
-
-const VALUE_COLOR: Readonly<Record<BadgeTone, string>> = {
-  neutral: 'text-slate-950',
-  info: 'text-sky-900',
-  success: 'text-emerald-900',
-  warning: 'text-amber-900',
-  danger: 'text-rose-900',
-  accent: 'text-brand-700',
+const MARKER: Readonly<Record<BadgeTone, string>> = {
+  neutral: 'bg-slate-300',
+  info: 'bg-sky-600',
+  success: 'bg-emerald-600',
+  warning: 'bg-amber-500',
+  danger: 'bg-rose-600',
+  accent: 'bg-brand-600',
 };
 
 @Component({
   selector: 'hz-metric-tile',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div [class]="cardClasses()">
-      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+    <div class="h-full bg-white px-4 py-3.5">
+      <p class="flex items-center gap-2 text-sm text-slate-700">
+        <span [class]="markerClasses()" aria-hidden="true"></span>
         {{ label() }}
       </p>
-      <p [class]="valueClasses()">
+      <p class="mt-1 text-3xl font-semibold text-slate-950 tabular-nums">
         {{ value() }}
       </p>
       @if (hint()) {
-        <p class="mt-1 text-xs text-slate-500">
+        <p class="mt-1 text-xs text-slate-600">
           {{ hint() }}
         </p>
       }
@@ -44,13 +36,7 @@ export class MetricTile {
   readonly hint = input<string | null>(null);
   readonly tone = input<BadgeTone>('neutral');
 
-  protected readonly cardClasses = computed(
-    () =>
-      `rounded-xl border border-slate-200 border-t-2 bg-white px-4 py-3.5 shadow-xs ${ACCENT_BORDER[this.tone()]}`,
-  );
-
-  protected readonly valueClasses = computed(
-    () =>
-      `mt-1.5 text-2xl font-bold tracking-tight tabular-nums ${VALUE_COLOR[this.tone()]}`,
+  protected readonly markerClasses = computed(
+    () => `h-2 w-2 shrink-0 ${MARKER[this.tone()]}`,
   );
 }

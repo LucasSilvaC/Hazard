@@ -1,0 +1,375 @@
+<!-- Barra de leitura: fica logo abaixo do cabeçalho fixo enquanto o relatório rola. -->
+<nav
+  aria-label="Navegação entre relatórios"
+  class="sticky top-16 z-30 -mt-8 mb-8 flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 py-3 lg:-mt-10 lg:mb-10"
+>
+  <a
+    routerLink="/review-queue"
+    [queryParams]="backParams()"
+    class="group inline-flex h-10 cursor-pointer items-center gap-2 text-sm font-semibold text-slate-700 transition-colors hover:text-brand-700"
+  >
+    <svg class="h-4 w-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5" /></svg>
+    <span class="underline-offset-4 group-hover:underline">Fila de revisão</span>
+  </a>
+
+  @if (facade.neighbors(); as neighbors) {
+    <div class="flex items-center gap-2 sm:gap-4">
+      @if (neighbors.position !== null) {
+        <p class="text-sm text-slate-600 tabular-nums">
+          <strong class="font-semibold text-slate-900">{{ neighbors.position }}</strong> de {{ neighbors.total }}
+        </p>
+      }
+      <div class="flex gap-2">
+        <ng-container
+          [ngTemplateOutlet]="step"
+          [ngTemplateOutletContext]="{ neighbor: neighbors.previous, label: 'Anterior', forward: false }"
+        />
+        <ng-container
+          [ngTemplateOutlet]="step"
+          [ngTemplateOutletContext]="{ neighbor: neighbors.next, label: 'Próximo', forward: true }"
+        />
+      </div>
+    </div>
+  }
+</nav>
+
+<ng-template #step let-neighbor="neighbor" let-label="label" let-forward="forward">
+  @if (neighbor) {
+    <a
+      [routerLink]="['/review-queue', neighbor.item.report_id, neighbor.item.analysis_version]"
+      [queryParams]="neighborParams(neighbor)"
+      [attr.aria-label]="label + ' relatório: ' + neighbor.item.report_id"
+      [title]="neighbor.item.report_id"
+      class="inline-flex h-10 min-w-10 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-500 hover:bg-brand-50 hover:text-brand-700 sm:px-3"
+    >
+      <ng-container [ngTemplateOutlet]="stepContent" [ngTemplateOutletContext]="{ label, forward }" />
+    </a>
+  } @else {
+    <span
+      aria-hidden="true"
+      class="inline-flex h-10 min-w-10 cursor-not-allowed items-center justify-center gap-1.5 rounded-md border border-slate-200 px-2 text-sm font-semibold text-slate-300 sm:px-3"
+    >
+      <ng-container [ngTemplateOutlet]="stepContent" [ngTemplateOutletContext]="{ label, forward }" />
+    </span>
+  }
+</ng-template>
+
+<ng-template #stepContent let-label="label" let-forward="forward">
+  @if (!forward) {
+    <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 5-5 5 5 5" /></svg>
+  }
+  <span class="hidden sm:inline">{{ label }}</span>
+  @if (forward) {
+    <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>
+  }
+</ng-template>
+
+<!-- Item numerado da análise; o mesmo número aparece no grifo do relato. -->
+<ng-template #findingItem let-finding="finding" let-heading="heading">
+  <div
+    [attr.data-item]="finding.number"
+    [class]="itemClasses(finding)"
+    (pointerenter)="onItemPointer($event, finding)"
+    (pointerleave)="hoveredItem.set(null)"
+    (focusin)="hoveredItem.set(finding.number)"
+    (focusout)="hoveredItem.set(null)"
+  >
+    @if (finding.number !== null) {
+      <span class="mt-0.5 h-6 min-w-6 shrink-0 bg-amber-800 px-1 text-center text-sm leading-6 font-semibold text-white">
+        <span class="sr-only">Item </span>{{ finding.number }}
+      </span>
+    }
+    <div class="min-w-0 flex-1 space-y-2">
+      @if (heading) {
+        <p class="text-2xl leading-7 font-semibold text-slate-950">{{ finding.statement }}</p>
+      } @else if (finding.quotes.length !== 1 || finding.quotes[0].text !== finding.statement) {
+        <p class="text-[0.9375rem] leading-relaxed break-words text-slate-900">{{ finding.statement }}</p>
+      }
+      @for (quote of finding.quotes; track $index) {
+        @if (quote.span) {
+          <button
+            type="button"
+            title="Mostrar no relato"
+            (click)="toggleQuote(finding, quote)"
+            [attr.aria-pressed]="pinned()?.item === finding.number"
+            [class]="quoteClasses(finding)"
+          >“{{ quote.text }}”</button>
+        } @else {
+          <p class="text-sm break-words text-slate-600">
+            Trecho não localizado no relato: <span class="font-serif">“{{ quote.text }}”</span>
+          </p>
+        }
+      } @empty {
+        <p class="text-sm text-slate-600">Sem trecho citado.</p>
+      }
+    </div>
+  </div>
+</ng-template>
+
+<hz-page-header [title]="facade.incident()?.report_id ?? reportId()" [subtitle]="subtitle()">
+  <div actions class="flex flex-wrap items-center gap-2">
+    <a
+      [routerLink]="['/incidents', reportId()]"
+      class="inline-flex h-10 cursor-pointer items-center rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-500 hover:bg-brand-50 hover:text-brand-700"
+    >
+      Ver incidente completo
+    </a>
+    <hz-refresh-button [loading]="facade.loading()" (refresh)="facade.reload()" />
+  </div>
+</hz-page-header>
+
+@if (facade.error(); as errorMessage) {
+  <div class="mb-6">
+    <hz-error-banner
+      title="Falha ao carregar o relatório"
+      [message]="errorMessage"
+      [showRetry]="true"
+      (retry)="facade.reload()"
+    />
+  </div>
+}
+
+@if (facade.analysis(); as analysis) {
+  <!-- As linhas deixam cada coluna fluir: a decisão sobe quando o relato é curto e a análise, longa. -->
+  <div class="grid grid-cols-1 items-start gap-x-6 *:mb-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr]">
+    <section aria-labelledby="titulo-relato" class="border border-slate-200 bg-white p-5 sm:p-6 lg:col-span-7 lg:row-start-1">
+      <h2 id="titulo-relato" class="text-lg font-semibold text-slate-950">Relato</h2>
+      <p class="mt-1 mb-4 text-sm text-slate-600">
+        Texto original da fonte, sem alterações.
+        @if (annotatedFindings().length > 0) {
+          Os números ligam cada grifo a um item da análise.
+        }
+      </p>
+
+      @if (facade.narrative(); as narrative) {
+        <hz-read-more
+          [collapsedHeight]="460"
+          moreLabel="Ler relato completo"
+          lessLabel="Recolher relato"
+          [(expanded)]="narrativeExpanded"
+        >
+          <hz-annotated-narrative
+            [narrative]="narrative.narrative"
+            [findings]="annotatedFindings()"
+            [active]="activeItem()"
+            (picked)="showItem($event)"
+            (hovered)="hoveredItem.set($event)"
+            (keyboardFocused)="revealMark($event)"
+          />
+        </hz-read-more>
+      } @else {
+        <p class="border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          A versão <span class="font-mono font-semibold">{{ analysis.narrative_version }}</span> do relato não foi encontrada neste incidente.
+        </p>
+      }
+    </section>
+
+    <section aria-labelledby="titulo-motor" class="border border-slate-200 bg-white p-5 sm:p-6 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="titulo-motor" class="text-lg font-semibold text-slate-950">Análise do motor</h2>
+        <hz-status-badge
+          [label]="analysisLabel(analysis.result.status)"
+          [tone]="analysisTone(analysis.result.status)"
+          [dot]="true"
+        />
+      </div>
+      <p class="mt-1 text-sm text-slate-600">Resultado automático. Sua decisão não altera este registro.</p>
+
+      @if (analysis.result.review_reasons.length > 0) {
+        <div class="mt-5">
+          <h3 class="text-sm font-semibold text-slate-700">Por que precisa de revisão</h3>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5 text-[0.9375rem] leading-relaxed text-slate-900 marker:text-amber-500">
+            @for (reason of analysis.result.review_reasons; track $index) {
+              <li class="break-words">{{ reasonLabel(reason) }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      @if (facade.findings(); as findings) {
+        @if (!findings.published) {
+          <div class="mt-5 border border-amber-300 bg-amber-50 px-4 py-3 text-amber-950">
+            <h3 class="text-sm font-semibold">Apontamentos do motor, não publicados</h3>
+            <p class="mt-1 text-sm leading-relaxed">
+              A análise foi inconclusiva. Os itens abaixo mostram o que o motor destacou no relato e não são uma conclusão.
+            </p>
+          </div>
+        }
+
+        @if (findings.published || findings.classification) {
+          <div class="mt-5 border-t border-slate-200 pt-5">
+            <h3 class="text-sm font-semibold text-slate-700">
+              {{ findings.published ? 'Categoria proposta' : 'Categoria considerada' }}
+            </h3>
+            @if (findings.classification; as classification) {
+              <ng-container [ngTemplateOutlet]="findingItem" [ngTemplateOutletContext]="{ finding: classification, heading: true }" />
+              @if (analysis.result.published; as published) {
+                <p class="text-sm text-slate-600">Disposição: {{ dispositionLabel(published.disposition) }}</p>
+              }
+            } @else {
+              <p class="mt-1 text-[0.9375rem] text-slate-700">Nenhuma categoria publicada.</p>
+            }
+          </div>
+        }
+
+        @if (findings.published || factors().length > 0) {
+          <div class="mt-5 border-t border-slate-200 pt-5">
+            <h3 class="text-sm font-semibold text-slate-700">
+              Fatores contribuintes relatados ({{ factors().length }})
+            </h3>
+            @if (factors().length === 0) {
+              <p class="mt-1 text-[0.9375rem] text-slate-700">O motor não publicou fatores.</p>
+            } @else {
+              <ul class="mt-1">
+                @for (factor of visibleFactors(); track $index) {
+                  <li>
+                    <ng-container [ngTemplateOutlet]="findingItem" [ngTemplateOutletContext]="{ finding: factor, heading: false }" />
+                  </li>
+                }
+              </ul>
+              @if (canToggleFactors()) {
+                <button
+                  type="button"
+                  (click)="allFactorsVisible.set(!allFactorsVisible())"
+                  [attr.aria-expanded]="allFactorsVisible()"
+                  class="mt-2 inline-flex min-h-10 cursor-pointer items-center text-sm font-semibold text-brand-600 underline decoration-brand-300 underline-offset-4 transition-colors hover:text-brand-800 hover:decoration-brand-700"
+                >
+                  {{ allFactorsVisible() ? 'Mostrar menos fatores' : 'Mostrar todos os ' + factors().length + ' fatores' }}
+                </button>
+              }
+            }
+          </div>
+        }
+
+        @if (analysis.result.published; as published) {
+          @if (published.uncertainty_reasons.length > 0) {
+            <div class="mt-5 border-t border-slate-200 pt-5">
+              <h3 class="text-sm font-semibold text-slate-700">Incertezas registradas</h3>
+              <ul class="mt-2 list-disc space-y-1.5 pl-5 text-[0.9375rem] leading-relaxed text-slate-900">
+                @for (reason of published.uncertainty_reasons; track $index) {
+                  <li class="break-words">{{ reasonLabel(reason) }}</li>
+                }
+              </ul>
+            </div>
+          }
+        }
+      } @else {
+        <p class="mt-5 border-t border-slate-200 pt-5 text-[0.9375rem] leading-relaxed text-slate-700">
+          O motor não publicou categoria nem apontou trechos do relato. A classificação depende da sua leitura.
+        </p>
+      }
+
+      @if ((analysis.result.evidence_semantics ?? 'not_assessed') === 'not_assessed' && annotatedFindings().length > 0) {
+        <p class="mt-5 border-t border-slate-200 pt-5 text-sm leading-relaxed text-slate-600">
+          O sistema confirma que os trechos existem no relato, mas não avalia se sustentam a conclusão. Confira antes de decidir.
+        </p>
+      }
+
+      <details class="group mt-5 border-t border-slate-200 pt-3">
+        <summary class="flex min-h-10 cursor-pointer list-none items-center justify-between text-sm font-semibold text-slate-700 transition-colors hover:text-brand-700 [&::-webkit-details-marker]:hidden">
+          Dados técnicos da análise
+          <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+        </summary>
+        <dl class="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
+          <dt class="text-slate-600">Análise</dt>
+          <dd class="font-mono break-all text-slate-900">{{ analysis.analysis_version }}</dd>
+          <dt class="text-slate-600">Execução</dt>
+          <dd class="font-mono break-all text-slate-900">{{ analysis.result.execution_id }}</dd>
+          <dt class="text-slate-600">Perfil</dt>
+          <dd class="font-mono break-all text-slate-900">{{ analysis.profile_id }}</dd>
+          <dt class="text-slate-600">Grafo</dt>
+          <dd class="font-mono break-all text-slate-900">{{ analysis.result.graph_version }}</dd>
+          <dt class="text-slate-600">Prompt</dt>
+          <dd class="font-mono break-all text-slate-900">{{ analysis.result.prompt_version }}</dd>
+          <dt class="text-slate-600">Relato</dt>
+          <dd class="font-mono break-all text-slate-900">{{ analysis.narrative_version }}</dd>
+          @if (facade.narrative(); as narrative) {
+            <dt class="text-slate-600">SHA-256</dt>
+            <dd class="font-mono break-all text-slate-900">{{ narrative.narrative_sha256 }}</dd>
+          }
+        </dl>
+      </details>
+    </section>
+
+    <section aria-labelledby="titulo-decisao" class="border border-t-4 border-slate-200 border-t-brand-600 bg-white p-5 sm:p-6 lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-2">
+      <h2 id="titulo-decisao" class="mb-4 text-lg font-semibold text-slate-950">Sua decisão</h2>
+
+      @if (facade.lastSubmittedReview(); as submittedReview) {
+        <div
+          role="status"
+          class="mb-5 flex flex-wrap items-center justify-between gap-4 border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-emerald-950"
+        >
+          <div class="flex flex-wrap items-center gap-2.5">
+            <hz-status-badge
+              [label]="decisionLabel(submittedReview.decision)"
+              [tone]="decisionTone(submittedReview.decision)"
+              [dot]="true"
+            />
+            <p class="text-sm font-medium">Revisão registrada.</p>
+          </div>
+          @if (facade.neighbors()?.next; as next) {
+            <a
+              [routerLink]="['/review-queue', next.item.report_id, next.item.analysis_version]"
+              [queryParams]="neighborParams(next)"
+              class="group inline-flex h-10 cursor-pointer items-center gap-2 rounded-md bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+            >
+              Próximo relatório
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
+            </a>
+          } @else {
+            <a
+              routerLink="/review-queue"
+              [queryParams]="backParams()"
+              class="inline-flex h-10 cursor-pointer items-center rounded-md border border-emerald-500 bg-white px-4 text-sm font-semibold text-emerald-900 transition-colors hover:bg-emerald-100"
+            >
+              Voltar à fila
+            </a>
+          }
+        </div>
+      }
+
+      @if (facade.submitError(); as submitErrorMessage) {
+        <div class="mb-5">
+          <hz-error-banner title="Falha ao registrar revisão humana" [message]="submitErrorMessage" />
+        </div>
+      }
+
+      <hz-review-decision-form
+        [submitting]="facade.submitting()"
+        [currentClassification]="analysis.result.published?.classification?.label ?? null"
+        [resetTrigger]="facade.lastSubmittedReview()?.review_id ?? null"
+        (submitted)="facade.submitReview($event)"
+      />
+    </section>
+
+    <section aria-labelledby="titulo-historico" class="border border-t-4 border-slate-200 border-t-brand-600 bg-white p-5 sm:p-6 lg:col-span-5 lg:col-start-8 lg:row-start-3">
+      <h2 id="titulo-historico" class="mb-4 text-lg font-semibold text-slate-950">
+        Histórico de revisões ({{ analysis.reviews.length }})
+      </h2>
+      <hz-review-history-list [reviews]="analysis.reviews" />
+    </section>
+  </div>
+} @else if (facade.loading()) {
+  <div role="status" aria-label="Carregando relatório" class="grid animate-pulse grid-cols-1 gap-6 lg:grid-cols-12">
+    <div class="h-[32rem] border border-slate-200 bg-white p-6 lg:col-span-7">
+      <div class="h-5 w-32 bg-slate-200"></div>
+      <div class="mt-6 h-72 bg-slate-100"></div>
+    </div>
+    <div class="h-[32rem] border border-slate-200 bg-white p-6 lg:col-span-5">
+      <div class="h-5 w-40 bg-slate-200"></div>
+      <div class="mt-6 h-40 bg-slate-100"></div>
+    </div>
+  </div>
+} @else if (facade.incident()) {
+  <hz-empty-state
+    title="Análise não encontrada neste incidente"
+    description="O endereço aponta para uma versão que não está publicada. Abra o incidente para ver as versões disponíveis."
+  >
+    <a
+      [routerLink]="['/incidents', reportId()]"
+      class="inline-flex h-10 cursor-pointer items-center rounded-md bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+    >
+      Ver incidente
+    </a>
+  </hz-empty-state>
+}

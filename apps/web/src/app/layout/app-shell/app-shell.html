@@ -1,0 +1,71 @@
+<div class="flex min-h-screen flex-col">
+  <a
+    href="#conteudo"
+    (click)="skipToContent($event)"
+    class="cursor-pointer sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-brand-700 hover:bg-slate-100"
+  >
+    Ir para o conteúdo
+  </a>
+
+  <header class="sticky top-0 z-40 bg-cockpit-950 text-white">
+    <div class="mx-auto flex w-full max-w-[88rem] flex-wrap items-center px-4 sm:px-6 lg:px-8">
+      <a routerLink="/overview" class="cursor-pointer mr-10 flex h-16 items-center gap-3 transition-opacity hover:opacity-80">
+        <img src="assets/hazard-icon-institucional.svg" alt="" class="h-7 w-auto" />
+        <span class="text-lg font-semibold tracking-[-0.01em]">Hazard</span>
+      </a>
+
+      <nav
+        id="navegacao-principal"
+        aria-label="Navegação principal"
+        [class.hidden]="!mobileMenuOpen()"
+        class="order-last w-full flex-col pb-3 lg:order-none lg:flex! lg:w-auto lg:flex-row lg:gap-8 lg:pb-0"
+      >
+        @for (item of navItems; track item.path) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="text-white! lg:shadow-[inset_0_-3px_0_white]"
+            ariaCurrentWhenActive="page"
+            (click)="closeMobileMenu()"
+            class="cursor-pointer flex h-12 items-center text-[0.9375rem] font-medium text-brand-300 transition-colors hover:text-white lg:h-16"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+
+      <button
+        type="button"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        [attr.aria-label]="mobileMenuOpen() ? 'Fechar menu' : 'Abrir menu'"
+        aria-controls="navegacao-principal"
+        class="cursor-pointer -mr-2 ml-auto grid h-11 w-11 place-items-center rounded-md hover:bg-cockpit-800 lg:hidden"
+      >
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          @if (mobileMenuOpen()) {
+            <path d="M6 18 18 6M6 6l12 12" />
+          } @else {
+            <path d="M4 8h16M4 16h16" />
+          }
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main
+    #content
+    id="conteudo"
+    tabindex="-1"
+    class="mx-auto w-full max-w-[88rem] flex-1 px-4 py-8 outline-none sm:px-6 lg:px-8 lg:py-10"
+  >
+    <router-outlet />
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto w-full max-w-[88rem] px-4 py-5 text-xs text-slate-600 sm:px-6 lg:px-8">
+      <p>
+        Base histórica: relatos do Aviation Safety Reporting System (ASRS).
+      </p>
+    </div>
+  </footer>
+</div>
