@@ -167,11 +167,24 @@ func TestListReviewQueueEndpointFiltersAndNormalization(t *testing.T) {
 		if rec.Code != http.StatusOK {
 			t.Fatalf("status = %d, want %d", rec.Code, http.StatusOK)
 		}
-		if seen.Status != "pending" || seen.Limit != 50 {
+		if seen.Status != "pending" || seen.Limit != 50 || seen.Offset != 0 {
 			t.Fatalf("unexpected filter: %+v", seen)
 		}
 		if strings.TrimSpace(rec.Body.String()) != `{"items":[],"total":0}` {
 			t.Fatalf("body = %s, want {\"items\":[],\"total\":0}", rec.Body.String())
+		}
+	})
+
+	t.Run("forwards limit and offset for pagination", func(t *testing.T) {
+		var seen reviewQueueFilter
+		handler := (api{store: testStore{seenReviewQueueFilter: &seen}}).routes()
+		rec := httptest.NewRecorder()
+		handler.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/v1/review-queue?status=all&limit=20&offset=40", nil))
+		if rec.Code != http.StatusOK {
+			t.Fatalf("status = %d, want %d", rec.Code, http.StatusOK)
+		}
+		if seen.Status != "all" || seen.Limit != 20 || seen.Offset != 40 {
+			t.Fatalf("unexpected filter: %+v", seen)
 		}
 	})
 
@@ -206,13 +219,15 @@ func TestListReviewQueueEndpointFiltersAndNormalization(t *testing.T) {
 		}
 	})
 
-	t.Run("rejects invalid status and limit", func(t *testing.T) {
+	t.Run("rejects invalid status, limit, and offset", func(t *testing.T) {
 		handler := (api{store: testStore{}}).routes()
 		for _, target := range []string{
 			"/v1/review-queue?status=closed",
 			"/v1/review-queue?limit=0",
 			"/v1/review-queue?limit=101",
 			"/v1/review-queue?limit=nan",
+			"/v1/review-queue?offset=-1",
+			"/v1/review-queue?offset=nan",
 		} {
 			rec := httptest.NewRecorder()
 			handler.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, target, nil))

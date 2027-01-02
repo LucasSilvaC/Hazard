@@ -245,7 +245,7 @@ const (
 			CASE WHEN $1 = 'reviewed' THEN latest_review_created_at ELSE NULL END DESC NULLS LAST,
 			created_at DESC,
 			analysis_version DESC
-		LIMIT $2`
+		LIMIT $2 OFFSET $3`
 )
 
 func (s *postgresStore) ListAnalysisProfiles(ctx context.Context) ([]analysisProfile, error) {
@@ -358,7 +358,7 @@ func (s *postgresStore) GetIncident(ctx context.Context, reportID string) (incid
 }
 
 func (s *postgresStore) ListReviewQueue(ctx context.Context, filter reviewQueueFilter) (reviewQueueList, error) {
-	rows, err := s.pool.Query(ctx, selectReviewQueueSQL, filter.Status, filter.Limit)
+	rows, err := s.pool.Query(ctx, selectReviewQueueSQL, filter.Status, filter.Limit, filter.Offset)
 	if err != nil {
 		return reviewQueueList{}, err
 	}
@@ -376,6 +376,14 @@ func (s *postgresStore) ListReviewQueue(ctx context.Context, filter reviewQueueF
 	}
 	if err := rows.Err(); err != nil {
 		return reviewQueueList{}, err
+	}
+	if len(items) == 0 && filter.Offset > 0 {
+		// The window count travels with the rows, so a page past the end carries no total.
+		first, err := s.ListReviewQueue(ctx, reviewQueueFilter{Status: filter.Status, Limit: 1})
+		if err != nil {
+			return reviewQueueList{}, err
+		}
+		total = first.Total
 	}
 	return reviewQueueList{Items: items, Total: total}, nil
 }

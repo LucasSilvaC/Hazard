@@ -168,6 +168,7 @@ type incidentDetail struct {
 type reviewQueueFilter struct {
 	Status string
 	Limit  int
+	Offset int
 }
 
 type reviewQueueItem struct {

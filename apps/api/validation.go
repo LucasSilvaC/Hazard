@@ -169,9 +169,14 @@ func parseReviewQueueFilter(values url.Values) (reviewQueueFilter, error) {
 	if err != nil {
 		return reviewQueueFilter{}, err
 	}
+	offset, err := parseListOffset(values.Get("offset"))
+	if err != nil {
+		return reviewQueueFilter{}, err
+	}
 	return reviewQueueFilter{
 		Status: status,
 		Limit:  limit,
+		Offset: offset,
 	}, nil
 }
 
@@ -183,6 +188,18 @@ func parseListLimit(raw string) (int, error) {
 	parsed, err := strconv.Atoi(trimmed)
 	if err != nil || parsed < 1 || parsed > maxListLimit {
 		return 0, errors.New("limit must be an integer between 1 and 100")
+	}
+	return parsed, nil
+}
+
+func parseListOffset(raw string) (int, error) {
+	trimmed := strings.TrimSpace(raw)
+	if trimmed == "" {
+		return 0, nil
+	}
+	parsed, err := strconv.Atoi(trimmed)
+	if err != nil || parsed < 0 {
+		return 0, errors.New("offset must be a non-negative integer")
 	}
 	return parsed, nil
 }

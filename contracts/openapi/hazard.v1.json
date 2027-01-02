@@ -564,6 +564,17 @@
               "maximum": 100,
               "default": 50
             }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "description": "Itens ignorados antes da página; total continua contando o filtro inteiro.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
           }
         ],
         "responses": {
