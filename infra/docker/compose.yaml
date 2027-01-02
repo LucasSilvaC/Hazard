@@ -1,0 +1,76 @@
+name: hazard
+
+x-database-url: &database-url postgresql://hazard:hazard@postgres:5432/hazard
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: hazard
+      POSTGRES_USER: hazard
+      POSTGRES_PASSWORD: hazard
+    volumes:
+      - hazard-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "hazard", "-d", "hazard"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: postgres:18-alpine
+    environment:
+      HAZARD_DATABASE_URL: *database-url
+    volumes:
+      - ../database:/migrations:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command:
+      - sh
+      - -ec
+      - |
+        for migration in /migrations/*.sql; do
+          psql -X -v ON_ERROR_STOP=1 --dbname="$$HAZARD_DATABASE_URL" --file="$$migration"
+        done
+
+  api:
+    build: ../../apps/api
+    environment:
+      HAZARD_DATABASE_URL: *database-url
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      # The web container shares this network namespace to reach the loopback-only API.
+      - "127.0.0.1:${HAZARD_WEB_PORT:-4200}:4200"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  web:
+    build: ../../apps/web
+    network_mode: service:api
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4200/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  worker:
+    build: ../../apps/ai-worker
+    environment:
+      HAZARD_DATABASE_URL: *database-url
+      HAZARD_WORKER_PROFILE: deterministic.v1
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  hazard-postgres-data:

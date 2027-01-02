@@ -1,0 +1,11 @@
+*
+!requirements.lock.txt
+!requirements-queue.lock.txt
+!pyproject.toml
+!hazard_worker/
+!hazard_worker/**
+!hazard_ops/
+!hazard_ops/**
+!hazard_queue/
+!hazard_queue/**
+**/__pycache__

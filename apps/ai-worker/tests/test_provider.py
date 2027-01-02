@@ -15,6 +15,34 @@ def test_local_adapter_rejects_remote_endpoints_before_any_network_call():
         OllamaTransport("https://paid-provider.example")
 
 
+def test_docker_desktop_ollama_endpoint_requires_opt_in(monkeypatch):
+    endpoint = "http://host.docker.internal:11434"
+    monkeypatch.delenv("HAZARD_ALLOW_DOCKER_OLLAMA", raising=False)
+    with pytest.raises(ValueError, match="loopback"):
+        OllamaTransport(endpoint)
+
+    monkeypatch.setenv("HAZARD_ALLOW_DOCKER_OLLAMA", "1")
+    transport = OllamaTransport(endpoint)
+    assert (transport.host, transport.port) == ("host.docker.internal", 11434)
+
+
+@pytest.mark.parametrize("endpoint", [
+    "http://host.docker.internal",
+    "http://host.docker.internal:8080",
+    "https://host.docker.internal:11434",
+    "http://host.docker.internal.example:11434",
+    "http://192.168.65.254:11434",
+    "http://user:secret@host.docker.internal:11434",
+    "http://host.docker.internal:11434/api",
+    "http://host.docker.internal:11434?remote=1",
+    "http://host.docker.internal:11434#fragment",
+])
+def test_docker_desktop_opt_in_rejects_other_origins(monkeypatch, endpoint):
+    monkeypatch.setenv("HAZARD_ALLOW_DOCKER_OLLAMA", "1")
+    with pytest.raises(ValueError, match="loopback"):
+        OllamaTransport(endpoint)
+
+
 @pytest.fixture
 def local_server():
     responses = []

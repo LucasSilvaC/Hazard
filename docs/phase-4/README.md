@@ -133,6 +133,115 @@ $env:HAZARD_WORKER_CONFIG = (Resolve-Path apps/ai-worker/.runtime/local.json).Pa
 
 Agende novos jobs com `profile_id = 'ollama-local.v1'`.
 
+### Ollama no Docker Desktop
+
+O override `compose.ollama.yaml` seleciona o perfil `ollama-qwen3-4b.v1` para
+o serviço `worker`. A migração `005_ollama_qwen3_4b_profile.sql` cadastra o
+perfil e o orçamento local de custo zero. O Compose base continua oferecendo
+`deterministic.v1`.
+
+Com o Ollama rodando no host e o Docker Desktop no modo de containers Linux,
+execute na raiz do repositório. O Ollama pode continuar escutando em
+`127.0.0.1:11434` no Windows. Use `ollama pull` para instalar cada modelo se
+ele estiver ausente em `ollama list`.
+
+```powershell
+ollama list
+docker compose -f infra/docker/compose.yaml build worker
+$runtime = (New-Item -ItemType Directory -Force apps/ai-worker/.runtime/docker-ollama).FullName
+docker compose -f infra/docker/compose.yaml run --rm --no-deps -e HAZARD_ALLOW_DOCKER_OLLAMA=1 -v "${runtime}:/runtime" worker `
+    python -m hazard_worker configure --base-url http://host.docker.internal:11434 `
+    --model qwen3:4b --embedding-model all-minilm:22m --output /runtime/qwen3-4b.json
+docker compose -f infra/docker/compose.yaml -f infra/docker/compose.ollama.yaml up -d --build --wait
+```
+
+O comando `configure` consulta o Ollama e grava o digest completo de cada
+modelo e a versão do servidor. Execute-o uma vez por configuração. O arquivo
+`apps/ai-worker/.runtime/docker-ollama/qwen3-4b.json` fica fora do Git e é
+montado em modo somente leitura. Ele é requerido na partida e permanece no
+host durante rebuilds. Se faltar, consulte
+`docker compose -f infra/docker/compose.yaml -f infra/docker/compose.ollama.yaml logs worker`. Se o
+servidor ou os modelos mudarem, gere outro arquivo e use um novo identificador
+de perfil para preservar o vínculo com a configuração das análises anteriores.
+
+O adaptador aceita apenas o loopback e, com a opção explícita do override, a
+origem exata `http://host.docker.internal:11434`. O perfil
+`ollama-qwen3-4b.v1` usa o recuperador vazio.
+
+Pela interface ou pela API, agende um job com `profile_id = 'ollama-qwen3-4b.v1'`.
+Em Docker, a API está em `http://127.0.0.1:4200/v1` por padrão. Após a
+conclusão, confira `provider`, `model` e `digest` em
+`result.inference_config` na resposta da API. Para voltar a consumir
+jobs de `deterministic.v1`, execute `docker compose -f infra/docker/compose.yaml up -d worker` com apenas
+o Compose base.
+
+### Busca de casos semelhantes no Docker Desktop
+
+Acrescente `compose.rag.yaml` aos dois arquivos do stack Ollama. O serviço
+`worker-rag` atende `ollama-qwen3-4b-rag.v1`, com até três casos semelhantes.
+O serviço `worker` continua consumindo `ollama-qwen3-4b.v1`. Os dois
+compartilham o Ollama do host e podem disputar capacidade de inferência.
+A migração 006 cadastra o novo perfil com três tentativas, reserva de 3.600
+segundos, intervalo de um segundo para nova tentativa e custo de API zero.
+
+Disponibilize os arquivos locais ignorados pelo Git antes da partida:
+
+- `apps/ai-worker/.runtime/docker-ollama/qwen3-4b.json`, com os digests e a
+  versão do Ollama em uso.
+- `apps/ai-worker/.runtime/index-v1/`, com `documents.json`, `index.json` e
+  `vectors.npy` da partição de desenvolvimento.
+- `evaluation/datasets/clean/asrs-hf-2012-2022-clean-v1.jsonl`, correspondente
+  ao hash registrado no manifesto. O worker também lê os manifestos e a
+  taxonomia versionados em `evaluation/datasets/` e importa
+  `evaluation/hazard_eval/`.
+
+Com o stack Ollama já ativo, execute na raiz. A verificação usa as mesmas
+montagens somente leitura e carrega o corpus, o embedder e o índice sem
+acessar o banco. Prossiga após confirmar o hash do índice e `retrieval_k=3`.
+A primeira partida do serviço vincula o fingerprint ao perfil.
+
+```powershell
+$composeFiles = @('-f', 'infra/docker/compose.yaml', '-f', 'infra/docker/compose.ollama.yaml', '-f', 'infra/docker/compose.rag.yaml')
+docker compose @composeFiles config --quiet
+if ($LASTEXITCODE -ne 0) { throw 'Compose inválido' }
+$check = @'
+from hazard_queue.engine import configured_ollama
+
+_, retriever, graph = configured_ollama()
+print(retriever.metadata["index_sha256"], graph.retrieval_k)
+'@
+$check | docker compose @composeFiles run --build --rm --no-deps -T worker-rag python -
+if ($LASTEXITCODE -ne 0) { throw 'Falha ao carregar o índice RAG' }
+docker compose @composeFiles run --rm --no-deps -T migrate sh -ec 'exec psql -X -v ON_ERROR_STOP=1 --dbname="$HAZARD_DATABASE_URL" --file=/migrations/006_ollama_qwen3_4b_rag_profile.sql'
+if ($LASTEXITCODE -ne 0) { throw 'Falha na migração do perfil RAG' }
+docker compose @composeFiles up -d --no-deps --no-build worker-rag
+docker compose @composeFiles logs --tail 50 worker-rag
+```
+
+Agende pela API com `profile_id = 'ollama-qwen3-4b-rag.v1'`. Consulte
+`GET /v1/incidents/{report_id}` e confira `analyses[].result.retrieval` na
+versão nova. O agendamento preserva as análises dos outros perfis.
+
+- O índice local em arquivos atende ao ambiente de desenvolvimento desta
+  fase. A busca com pgvector continua sendo a proposta do
+  [ADR-0002](../adr/adr-0002-fila-e-busca-no-postgresql.md).
+- O limite de contexto é calculado em bytes UTF-8. Com três trechos de até
+  1.600 caracteres cada, relatos a partir de cerca de 3.500 caracteres podem
+  falhar com `context_limit`. O ponto de corte depende dos trechos e dos
+  bytes de cada caractere.
+- O índice usa só a partição de desenvolvimento. Consultas identificadas
+  como parte do teste reservado falham. Para relatos ASRS importados com
+  prefixo `asrs-` no identificador, preserve o ACN sem prefixo em `group_id`
+  para que a busca reconheça o grupo e exclua o próprio relato.
+- Os casos semelhantes entram como contexto. A evidência vem da narrativa
+  analisada. Um link para um caso recuperado pode falhar quando o identificador
+  do índice não corresponde ao identificador importado na API.
+
+Para desativar o RAG, pare de agendar jobs no perfil novo e execute
+`docker compose @composeFiles stop worker-rag`. Volte a agendar com
+`ollama-qwen3-4b.v1`. O perfil RAG e seu histórico ficam no banco. Jobs RAG
+pendentes voltam a ser processados quando o serviço for retomado.
+
 ## Validação automatizada
 
 Com PostgreSQL local ativo, a suíte cria e remove um esquema isolado por teste,

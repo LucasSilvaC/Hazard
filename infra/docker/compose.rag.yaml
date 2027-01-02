@@ -1,0 +1,37 @@
+services:
+  worker-rag:
+    extends:
+      file: compose.yaml
+      service: worker
+    environment:
+      HAZARD_WORKER_PROFILE: ollama-qwen3-4b-rag.v1
+      HAZARD_WORKER_CONFIG: /app/ollama/qwen3-4b.json
+      HAZARD_ALLOW_DOCKER_OLLAMA: "1"
+      HAZARD_INDEX: /app/index
+      HAZARD_CORPUS_MANIFEST: /app/evaluation/datasets/asrs-maintenance-v1.json
+      PYTHONPATH: /app/evaluation
+    volumes:
+      - type: bind
+        source: ../../apps/ai-worker/.runtime/docker-ollama
+        target: /app/ollama
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../apps/ai-worker/.runtime/index-v1
+        target: /app/index
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../evaluation/datasets
+        target: /app/evaluation/datasets
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../evaluation/hazard_eval
+        target: /app/evaluation/hazard_eval
+        read_only: true
+        bind:
+          create_host_path: false

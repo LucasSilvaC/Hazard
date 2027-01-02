@@ -1,0 +1,20 @@
+services:
+  worker:
+    environment:
+      HAZARD_WORKER_PROFILE: ollama-qwen3-4b.v1
+      HAZARD_WORKER_CONFIG: /app/ollama/qwen3-4b.json
+      HAZARD_ALLOW_DOCKER_OLLAMA: "1"
+    command:
+      - sh
+      - -ec
+      - |
+        if [ ! -f "$$HAZARD_WORKER_CONFIG" ]; then
+          echo "Missing Ollama config: generate apps/ai-worker/.runtime/docker-ollama/qwen3-4b.json using docs/phase-4/README.md" >&2
+          exit 1
+        fi
+        exec python -u -m hazard_queue
+    volumes:
+      - type: bind
+        source: ../../apps/ai-worker/.runtime/docker-ollama
+        target: /app/ollama
+        read_only: true

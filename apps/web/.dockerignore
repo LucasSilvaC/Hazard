@@ -1,0 +1,11 @@
+*
+!package.json
+!package-lock.json
+!angular.json
+!tsconfig*.json
+!.postcssrc.json
+!public/
+!public/**
+!src/
+!src/**
+!nginx.conf

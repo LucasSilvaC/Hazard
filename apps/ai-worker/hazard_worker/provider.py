@@ -1,5 +1,6 @@
 import http.client
 import json
+import os
 import socket
 from urllib.parse import urlparse
 
@@ -16,10 +17,17 @@ class ProviderError(Exception):
 class OllamaTransport:
     def __init__(self, base_url="http://localhost:11434", timeout_seconds=120):
         parsed = urlparse(base_url)
-        if (parsed.scheme != "http" or parsed.hostname not in {"localhost", "127.0.0.1", "::1"}
-                or parsed.username or parsed.password or parsed.path not in {"", "/"}
-                or parsed.query or parsed.fragment):
-            raise ValueError("Ollama adapter requires an HTTP loopback endpoint")
+        loopback = (
+            parsed.scheme == "http" and parsed.hostname in {"localhost", "127.0.0.1", "::1"}
+            and parsed.username is None and parsed.password is None and parsed.path in {"", "/"}
+            and not (parsed.params or parsed.query or parsed.fragment)
+        )
+        docker_ollama = (
+            base_url == "http://host.docker.internal:11434"
+            and os.environ.get("HAZARD_ALLOW_DOCKER_OLLAMA") == "1"
+        )
+        if not (loopback or docker_ollama):
+            raise ValueError("Ollama adapter requires an HTTP loopback endpoint or the opted-in Docker Desktop Ollama endpoint")
         if not 0 < timeout_seconds <= 600:
             raise ValueError("timeout_seconds must be in (0, 600]")
         self.base_url = base_url

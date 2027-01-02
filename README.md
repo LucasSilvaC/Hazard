@@ -15,6 +15,22 @@ O monorepo reúne um pipeline Python de preparação e avaliação dos dados ASR
 
 O produto foi proposto como demonstração de pesquisa e apoio analítico. O uso operacional depende de validação e revisão especializada. Causa raiz, severidade e decisões críticas ficam fora do escopo inicial.
 
+## Executar no Docker Desktop
+
+Com o Docker Desktop em execução e no modo de containers Linux, rode na raiz do repositório:
+
+```powershell
+docker compose -f infra/docker/compose.yaml up -d --build --wait
+```
+
+Abra [http://localhost:4200](http://localhost:4200). Se a porta estiver ocupada, defina `$env:HAZARD_WEB_PORT = '4201'` antes de subir e acesse a porta escolhida.
+
+O Compose aplica as migrações do PostgreSQL antes de iniciar a API e o worker. O worker usa o perfil de demonstração `deterministic.v1`, que dispensa Ollama e chaves de API. Você pode importar um relato e agendar a análise pela interface.
+
+Para executar o worker com `qwen3:4b` no Ollama local, siga a [configuração do perfil no Docker Desktop](docs/phase-4/README.md#ollama-no-docker-desktop).
+
+`docker compose -f infra/docker/compose.yaml logs -f` acompanha os serviços. `docker compose -f infra/docker/compose.yaml down` encerra o ambiente e preserva o volume do banco.
+
 ## Commits
 
 Na raiz do projeto, execute `npm ci --prefix tools/commitlint` com Node.js 22.12 ou superior para instalar as ferramentas e ativar o hook do Git.
@@ -28,6 +44,7 @@ Use o formato `tipo(escopo): assunto`, como `feat(item): subject`. O hook valida
 - [Arquitetura e organização do monorepo](docs/architecture/README.md)
 - [Registros de decisão arquitetural](docs/adr/README.md)
 - [Roadmap e critérios de entrega](docs/roadmap.md)
+- [Padrão visual: cores, tipografia, componentes e elementos 3D](design/README.md)
 - [Conjunto de dados ASRS](docs/dataset/README.md)
 - [Protocolo da fase 1](docs/phase-1/plan.md)
 - [Partições e taxonomia do baseline](docs/dataset/particoes.md)
